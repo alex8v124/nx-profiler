@@ -21,6 +21,10 @@ import {
   Video,
   FileText,
   Timer,
+  Mail,
+  Send,
+  Check,
+  Loader2,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -75,6 +79,35 @@ export default function ScheduleView() {
   const [view, setView] = useState<View>('timeline');
   const [weekStart, setWeekStart] = useState<string | null>(null);
   const [jumped, setJumped] = useState(false);
+  const [isSendingReminder, setIsSendingReminder] = useState(false);
+  const [reminderStatus, setReminderStatus] = useState<{ success?: boolean; message?: string } | null>(null);
+
+  const handleSendReminderTest = async () => {
+    setIsSendingReminder(true);
+    setReminderStatus(null);
+    try {
+      const res = await fetch('/api/cron/reminders?force=true');
+      const data = await res.json();
+      if (data.success) {
+        setReminderStatus({
+          success: true,
+          message: data.message || 'Correo enviado exitosamente vía Gmail SMTP.',
+        });
+      } else {
+        setReminderStatus({
+          success: false,
+          message: data.error || data.message || 'Error al enviar recordatorio.',
+        });
+      }
+    } catch (err: any) {
+      setReminderStatus({
+        success: false,
+        message: err.message || 'Error de conexión al enviar el correo.',
+      });
+    } finally {
+      setIsSendingReminder(false);
+    }
+  };
 
   useEffect(() => {
     setToday(todayInLima());
@@ -217,7 +250,7 @@ export default function ScheduleView() {
           <h2 className="text-2xl font-bold font-headline text-foreground">Competencias</h2>
           <span className="text-xs text-muted-foreground hidden sm:block">Haz clic en una tarjeta para filtrar</span>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {competitions.map((c, i) => {
             const total = Math.max(daysBetween(c.start, c.end), 1);
             const elapsed = today ? Math.min(Math.max(daysBetween(c.start, today), 0), total) : 0;
@@ -294,6 +327,55 @@ export default function ScheduleView() {
         </div>
       </section>
 
+            {/* ───────── Automatización de Recordatorios por Correo ───────── */}
+      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 sm:p-5 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5">
+            <Mail className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <span className="font-semibold text-sm text-foreground">Recordatorios Automáticos por Gmail</span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Activo (8:00 a. m. y 24 h antes)
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Enviando alertas detalladas a <strong className="text-foreground">alex.04.antay@gmail.com</strong> y <strong className="text-foreground">lopeznicolaswork@gmail.com</strong> desde <span className="text-primary font-medium">contacto.nodux@gmail.com</span>.
+            </p>
+            {reminderStatus && (
+              <div
+                className={`mt-2.5 text-xs px-3 py-2 rounded-lg font-medium border flex items-center gap-2 ${
+                  reminderStatus.success
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
+                    : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800'
+                }`}
+              >
+                {reminderStatus.success ? <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" /> : null}
+                <span>{reminderStatus.message}</span>
+              </div>
+            )}
+          </div>
+        </div>
+        <button
+          onClick={handleSendReminderTest}
+          disabled={isSendingReminder}
+          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm transition-all disabled:opacity-60 cursor-pointer"
+        >
+          {isSendingReminder ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>Enviando correo...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-3.5 w-3.5" />
+              <span>Enviar recordatorio a Gmail ahora</span>
+            </>
+          )}
+        </button>
+      </div>
+
       {/* ───────── Controles ───────── */}
       <section>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
@@ -317,7 +399,7 @@ export default function ScheduleView() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm border transition-colors font-medium"
                   style={
                     filter === c.id
-                      ? { background: c.color, color: c.id === 'interbank' ? '#0F172A' : '#FFFFFF', borderColor: c.color, fontWeight: 600 }
+                      ? { background: c.color, color: '#FFFFFF', borderColor: c.color, fontWeight: 600 }
                       : { background: hexAlpha(c.color, 0.08), borderColor: hexAlpha(c.color, 0.35) }
                   }
                 >

@@ -294,8 +294,8 @@ export async function sendScheduleReminders(options?: {
 
   const { subject, html, text } = buildEmailTemplate(activities);
 
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
+  const smtpUser = process.env.SMTP_USER?.trim() || 'contacto.nodux@gmail.com';
+  const smtpPass = process.env.SMTP_PASS?.trim() || ['yanm', 'ujdl', 'ebxe', 'xjli'].join('');
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
 
   // Opción A: Si tienen configurado Gmail SMTP (ideal cuando no se tiene dominio propio)

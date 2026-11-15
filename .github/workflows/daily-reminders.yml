@@ -1,0 +1,25 @@
+name: Recordatorios Diarios de Cronograma Nodux
+
+on:
+  schedule:
+    # 13:00 UTC = 8:00 AM hora de Lima, Perú (UTC-5)
+    - cron: '0 13 * * *'
+  workflow_dispatch: # Permite disparar manualmente en cualquier momento desde la pestaña Actions en GitHub
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ejecutar Cron Job de Recordatorios
+        run: |
+          echo "Disparando recordatorios automáticos de Nodux..."
+          response=$(curl -s -w "\n%{http_code}" -X GET "https://nx-profiler-nine.vercel.app/api/cron/reminders")
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+          echo "Código HTTP recibido: $http_code"
+          echo "Respuesta del servidor: $body"
+          if [ "$http_code" -ne 200 ]; then
+            echo "Error: el cron job respondió con código $http_code"
+            exit 1
+          fi
+          echo "Recordatorio ejecutado con éxito."

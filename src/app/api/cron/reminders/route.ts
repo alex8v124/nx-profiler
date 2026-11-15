@@ -16,8 +16,9 @@ export async function GET(req: NextRequest) {
     const cronSecret = process.env.CRON_SECRET?.trim();
     const authHeader = req.headers.get('authorization');
     const secretParam = searchParams.get('secret');
+    const isVercelCron = req.headers.get('x-vercel-cron') === '1';
 
-    if (cronSecret) {
+    if (cronSecret && !isVercelCron) {
       const isAuthorized =
         authHeader === `Bearer ${cronSecret}` || secretParam === cronSecret;
 

@@ -1,4 +1,10 @@
-export type CompetitionId = 'utp' | 'interbank' | 'cajathon';
+export type CompetitionId =
+  | 'utp'
+  | 'cajathon'
+  | 'devfest'
+  | 'techy'
+  | 'aws-bootcamp'
+  | 'ms-foundry';
 
 export type EventKind =
   | 'inicio'
@@ -57,20 +63,6 @@ export const competitions: Competition[] = [
     end: '2026-11-17',
   },
   {
-    id: 'interbank',
-    name: 'Interbank Challenge 2026',
-    shortName: 'Interbank Challenge',
-    edition: 'x CIFUL',
-    mode: 'Híbrido',
-    focus: 'Finanzas Corporativas & Liquidez',
-    description:
-      'Workshops con el banco, liberación de un caso de negocio real y sprint de squad para un deck de 6 láminas.',
-    location: 'Torre Interbank',
-    color: '#22D3EE',
-    start: '2026-11-03',
-    end: '2026-11-20',
-  },
-  {
     id: 'cajathon',
     name: 'Cajathon 2026',
     shortName: 'Cajathon',
@@ -81,9 +73,66 @@ export const competitions: Competition[] = [
       'Convocatoria abierta, fase Discover & Design con 18 equipos y final presencial con Demo Day para el Top 12.',
     prize: 'S/ 8,000 en premios',
     location: 'Trujillo',
-    color: '#818CF8',
+    color: '#8B5CF6',
     start: '2026-11-03',
     end: '2026-12-04',
+  },
+  {
+    id: 'devfest',
+    name: 'DevFest Callao 2026',
+    shortName: 'DevFest Callao',
+    edition: '2.ª Edición (GDG Callao)',
+    mode: 'Presencial',
+    focus: 'Conferencias Tech, Cloud & AI',
+    description:
+      'Evento anual insignia de Google Developer Groups Callao y Google for Developers con conferencias magistrales, workshops técnicos y networking.',
+    location: 'UPC Campus San Miguel',
+    color: '#EA4335',
+    start: '2026-11-14',
+    end: '2026-11-14',
+  },
+  {
+    id: 'techy',
+    name: 'Techy Summer Lab 2027',
+    shortName: 'Techy Summer Lab',
+    edition: 'Sesión Informativa',
+    mode: 'Virtual',
+    focus: 'Ciencia de Datos & Becas',
+    description:
+      'Sesión informativa virtual sobre el programa de becas en Ciencia de Datos: requisitos de postulación y proceso de selección.',
+    location: 'Google Meet',
+    color: '#10B981',
+    start: '2026-11-15',
+    end: '2026-11-15',
+  },
+  {
+    id: 'aws-bootcamp',
+    name: 'Bootcamp Gratuito Fundamentos AWS',
+    shortName: 'Bootcamp AWS',
+    edition: 'Código Facilito x AWS',
+    mode: 'Virtual',
+    focus: 'Cloud Computing & Hackathon',
+    description:
+      'Capacitación 100% gratuita con expertos de AWS en fundamentos de nube (3 semanas, Lun/Mié/Vie) y Hackathon "Despega tu primer proyecto en la nube".',
+    prize: 'Certificación y Hackathon',
+    location: 'codigofacilito.com',
+    color: '#F59E0B',
+    start: '2026-11-10',
+    end: '2026-12-14',
+  },
+  {
+    id: 'ms-foundry',
+    name: 'Microsoft Foundry Day',
+    shortName: 'Microsoft Foundry Day',
+    edition: 'LEAD UTP x NTT DATA',
+    mode: 'Presencial',
+    focus: 'Inteligencia Artificial con Microsoft Foundry',
+    description:
+      'Jornada presencial exclusiva de LEAD UTP y NTT DATA para explorar el desarrollo de soluciones inteligentes con IA y casos reales de la industria.',
+    location: 'Torre Bloom Tower piso 17, San Isidro, Lima',
+    color: '#0284C7',
+    start: '2026-11-28',
+    end: '2026-11-28',
   },
 ];
 
@@ -184,115 +233,6 @@ export const scheduleEvents: ScheduleEvent[] = [
     place: 'Zoom',
   },
 
-  // ───────────── Interbank Challenge ─────────────
-  {
-    id: 'ib-convocatoria',
-    competition: 'interbank',
-    title: 'Convocatoria abierta',
-    description: 'Postulación abierta; preparar el video de presentación.',
-    start: '2026-11-03',
-    mode: 'Virtual',
-    kind: 'inicio',
-  },
-  {
-    id: 'ib-cierre',
-    competition: 'interbank',
-    title: 'Cierre de postulaciones y video de presentación',
-    description: 'Cierre definitivo y envío del video de presentación.',
-    start: '2026-11-04',
-    time: 'hasta 11:59 p. m.',
-    startTime: '23:00',
-    endTime: '23:59',
-    mode: 'Virtual',
-    kind: 'entrega',
-  },
-  {
-    id: 'ib-seleccionados',
-    competition: 'interbank',
-    title: 'Publicación de equipos seleccionados',
-    description: 'Se publica la lista oficial de equipos seleccionados.',
-    start: '2026-11-06',
-    mode: 'Virtual',
-    kind: 'evaluacion',
-  },
-  {
-    id: 'ib-inauguracion',
-    competition: 'interbank',
-    title: 'Inauguración oficial',
-    description: 'Evento de inauguración presencial.',
-    start: '2026-11-09',
-    mode: 'Presencial',
-    kind: 'inicio',
-    place: 'Torre Interbank',
-  },
-  {
-    id: 'ib-ws1',
-    competition: 'interbank',
-    title: 'Workshop 1: Diagnóstico y Proyecto',
-    description: '60 a 90 min; grabado según disponibilidad.',
-    start: '2026-11-10',
-    mode: 'Virtual',
-    kind: 'workshop',
-  },
-  {
-    id: 'ib-ws2',
-    competition: 'interbank',
-    title: 'Workshop 2: Liquidez y Riesgo',
-    description: '60 a 90 min.',
-    start: '2026-11-11',
-    mode: 'Virtual',
-    kind: 'workshop',
-  },
-  {
-    id: 'ib-ws3',
-    competition: 'interbank',
-    title: 'Workshop 3 y liberación del caso de negocio',
-    description: 'Se libera oficialmente el caso de negocio.',
-    start: '2026-11-12',
-    mode: 'Virtual',
-    kind: 'workshop',
-  },
-  {
-    id: 'ib-analisis',
-    competition: 'interbank',
-    title: 'Análisis y estructuración del caso',
-    description: 'Hipótesis y viabilidad del modelo.',
-    start: '2026-11-13',
-    mode: 'Virtual',
-    kind: 'desarrollo',
-  },
-  {
-    id: 'ib-sprint',
-    competition: 'interbank',
-    title: 'Sprint del squad: deck de 6 láminas',
-    description: 'Sprint principal para armar el deck. Cierre el domingo.',
-    start: '2026-11-14',
-    end: '2026-11-15',
-    time: 'cierre dom. 11:59 p. m.',
-    mode: 'Virtual',
-    kind: 'entrega',
-  },
-  {
-    id: 'ib-evaluacion',
-    competition: 'interbank',
-    title: 'Evaluación interna del comité bancario',
-    description: 'Los casos son evaluados por el comité del banco.',
-    start: '2026-11-16',
-    end: '2026-11-19',
-    mode: 'Virtual',
-    kind: 'evaluacion',
-  },
-  {
-    id: 'ib-final',
-    competition: 'interbank',
-    title: 'Gran Final: Top 5 (pitch y premiación)',
-    description: 'Final presencial del Top 5.',
-    start: '2026-11-20',
-    mode: 'Presencial',
-    kind: 'final',
-    place: 'Torre Interbank',
-  },
-
   // ───────────── Cajathon ─────────────
   {
     id: 'cj-convocatoria',
@@ -346,6 +286,92 @@ export const scheduleEvents: ScheduleEvent[] = [
     mode: 'Presencial',
     kind: 'final',
     place: 'Trujillo',
+  },
+
+  // ───────────── DevFest Callao 2026 ─────────────
+  {
+    id: 'devfest-conferencia',
+    competition: 'devfest',
+    title: 'DevFest Callao 2026 — Segunda Edición',
+    description:
+      'Jornada completa de tecnología, conferencias y workshops sobre IA, Web, Cloud y Mobile organizado por GDG Callao y Google for Developers.',
+    start: '2026-11-14',
+    time: '9:30 a. m. – 4:00 p. m.',
+    startTime: '09:30',
+    endTime: '16:00',
+    mode: 'Presencial',
+    kind: 'workshop',
+    place: 'Universidad Peruana de Ciencias Aplicadas (UPC), Campus San Miguel',
+  },
+
+  // ───────────── Techy Summer Lab 2027 ─────────────
+  {
+    id: 'techy-sesion-informativa',
+    competition: 'techy',
+    title: 'Sesión Informativa: Becas en Ciencia de Datos',
+    description:
+      'Explicación del programa Techy Summer Lab 2027, requisitos para postular y detalles del proceso de selección de becas de Techy Data Science School.',
+    start: '2026-11-15',
+    time: '10:30 a. m. (Hora Perú)',
+    startTime: '10:30',
+    endTime: '12:00',
+    mode: 'Virtual',
+    kind: 'workshop',
+    place: 'Google Meet',
+  },
+
+  // ───────────── Bootcamp Fundamentos AWS ─────────────
+  {
+    id: 'aws-registros',
+    competition: 'aws-bootcamp',
+    title: 'Apertura de Registros — Bootcamp Fundamentos AWS',
+    description:
+      'Apertura de inscripciones gratuitas para el Bootcamp AWS desde cero y Hackathon en Código Facilito (Powered by AWS).',
+    start: '2026-11-10',
+    mode: 'Virtual',
+    kind: 'inicio',
+    place: 'codigofacilito.com (https://lnkd.in/ge4mkKxR)',
+  },
+  {
+    id: 'aws-inicio-clases',
+    competition: 'aws-bootcamp',
+    title: 'Inicio de Clases — Bootcamp Fundamentos AWS',
+    description:
+      'Arranque de 3 semanas de clases en vivo (Lunes, Miércoles y Viernes) con expertos de AWS en servicios y arquitectura de la nube.',
+    start: '2026-11-25',
+    time: 'Lun, Mié y Vie (3 semanas)',
+    mode: 'Virtual',
+    kind: 'desarrollo',
+    place: 'Online (Código Facilito)',
+  },
+  {
+    id: 'aws-hackathon',
+    competition: 'aws-bootcamp',
+    title: 'Hackathon: Despega tu primer proyecto en la nube',
+    description:
+      'Competencia técnica práctica para implementar soluciones en la nube con el nuevo onboarding simplificado de AWS y mentores.',
+    start: '2026-12-11',
+    end: '2026-12-14',
+    time: '11 al 14 de diciembre',
+    mode: 'Virtual',
+    kind: 'pitch',
+    place: 'Online (AWS x Código Facilito)',
+  },
+
+  // ───────────── Microsoft Foundry Day ─────────────
+  {
+    id: 'ms-foundry-day',
+    competition: 'ms-foundry',
+    title: 'Microsoft Foundry Day — Soluciones con IA',
+    description:
+      'Jornada presencial exclusiva de LEAD UTP y NTT DATA para explorar soluciones inteligentes con IA y casos reales de la industria con especialistas de NTT DATA y Microsoft.',
+    start: '2026-11-28',
+    time: '9:00 a. m. – 1:00 p. m.',
+    startTime: '09:00',
+    endTime: '13:00',
+    mode: 'Presencial',
+    kind: 'workshop',
+    place: 'Torre Bloom Tower, piso 17, Calle Flora Tristán 310, San Isidro, Lima (https://lnkd.in/eETTkHST)',
   },
 ];
 

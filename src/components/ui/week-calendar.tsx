@@ -28,9 +28,12 @@ const compName = Object.fromEntries(competitions.map((c) => [c.id, c.shortName])
 
 // Tonos oscuros para textos de competencia en modo claro (para que nunca se vean blancos/pálidos)
 const compDarkTextColor: Record<CompetitionId, string> = {
-  utp: '#1D4ED8',       // Azul oscuro
-  interbank: '#0E7490', // Cyan/Teal oscuro de alto contraste
-  cajathon: '#4338CA',  // Índigo oscuro
+  utp: '#1D4ED8',          // Azul oscuro
+  cajathon: '#6D28D9',     // Púrpura oscuro
+  devfest: '#B91C1C',      // Rojo oscuro
+  techy: '#047857',        // Verde esmeralda oscuro
+  'aws-bootcamp': '#B45309', // Ámbar oscuro
+  'ms-foundry': '#0369A1', // Azul oscuro
 };
 
 const alpha = (hex: string, a: number) => `${hex}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
