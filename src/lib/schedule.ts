@@ -129,7 +129,7 @@ export const competitions: Competition[] = [
     focus: 'Inteligencia Artificial con Microsoft Foundry',
     description:
       'Jornada presencial exclusiva de LEAD UTP y NTT DATA para explorar el desarrollo de soluciones inteligentes con IA y casos reales de la industria.',
-    location: 'Torre Bloom Tower piso 17, San Isidro, Lima',
+    location: 'NTT DATA Bloom (Torre Bloom Tower, Piso 17), Magdalena del Mar',
     color: '#0284C7',
     start: '2026-11-28',
     end: '2026-11-28',
@@ -364,14 +364,15 @@ export const scheduleEvents: ScheduleEvent[] = [
     competition: 'ms-foundry',
     title: 'Microsoft Foundry Day — Soluciones con IA',
     description:
-      'Jornada presencial exclusiva de LEAD UTP y NTT DATA para explorar soluciones inteligentes con IA y casos reales de la industria con especialistas de NTT DATA y Microsoft.',
+      'Jornada presencial de LEAD UTP y NTT DATA. ¡Registro confirmado! IMPORTANTE: Llevar DNI o carné de extranjería en físico (obligatorio para ingresar) y haber firmado la Declaración Jurada de Participación.',
     start: '2026-11-28',
     time: '9:00 a. m. – 1:00 p. m.',
     startTime: '09:00',
     endTime: '13:00',
     mode: 'Presencial',
     kind: 'workshop',
-    place: 'Torre Bloom Tower, piso 17, Calle Flora Tristán 310, San Isidro, Lima (https://lnkd.in/eETTkHST)',
+    place:
+      'NTT DATA Bloom (Torre Bloom Tower, Piso 17) • Av. Javier Prado Oeste 2501 / Calle Flora Tristán 310, Magdalena del Mar, Lima',
   },
 ];
 
