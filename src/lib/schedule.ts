@@ -4,7 +4,8 @@ export type CompetitionId =
   | 'devfest'
   | 'techy'
   | 'aws-bootcamp'
-  | 'ms-foundry';
+  | 'ms-foundry'
+  | 'construthon';
 
 export type EventKind =
   | 'inicio'
@@ -133,6 +134,21 @@ export const competitions: Competition[] = [
     color: '#0284C7',
     start: '2026-11-28',
     end: '2026-11-28',
+  },
+  {
+    id: 'construthon',
+    name: 'ConstruThon 2026',
+    shortName: 'ConstruThon',
+    edition: 'AECODE • Hackatón IA AEC',
+    mode: 'Virtual',
+    focus: 'IA para Arquitectura, Ingeniería y Construcción',
+    description:
+      'Hackatón abierta 100% online de AECODE para resolver retos reales de la industria AEC con IA. Equipos de 2 a 4 personas compitiendo por premios en efectivo, becas y créditos.',
+    prize: 'S/ 1,000 + becas y créditos',
+    location: '100% Online (hackaton.aecode.ai)',
+    color: '#D946EF',
+    start: '2026-11-20',
+    end: '2026-12-05',
   },
 ];
 
@@ -373,6 +389,48 @@ export const scheduleEvents: ScheduleEvent[] = [
     kind: 'workshop',
     place:
       'NTT DATA Bloom (Torre Bloom Tower, Piso 17) • Av. Javier Prado Oeste 2501 / Calle Flora Tristán 310, Magdalena del Mar, Lima',
+  },
+
+  // ───────────── ConstruThon (AECODE) ─────────────
+  {
+    id: 'ct-cierre-postulaciones',
+    competition: 'construthon',
+    title: 'Cierre de postulaciones al ConstruThon',
+    description:
+      'Último plazo para registrar equipos (2 a 4 personas o postulación individual) en hackaton.aecode.ai y unirse al grupo oficial de WhatsApp para novedades y enlaces.',
+    start: '2026-11-30',
+    time: 'hasta 11:59 p. m.',
+    startTime: '23:00',
+    endTime: '23:59',
+    mode: 'Virtual',
+    kind: 'inicio',
+    place: 'hackaton.aecode.ai • https://aecode.ai/wsp/rumbo-a-la-construthon',
+  },
+  {
+    id: 'ct-sprint',
+    competition: 'construthon',
+    title: 'Sprint de Construcción: Solución AEC con IA',
+    description:
+      'Desarrollo intensivo del producto funcional con herramientas de IA (Claude Code, ChatGPT, Cursor, Lovable, Grok, Python) para resolver un reto real de ingeniería o educación digital.',
+    start: '2026-12-01',
+    end: '2026-12-04',
+    mode: 'Virtual',
+    kind: 'desarrollo',
+    place: 'Online (100% virtual)',
+  },
+  {
+    id: 'ct-demo-day',
+    competition: 'construthon',
+    title: 'Demo Day en vivo y Evaluación Final',
+    description:
+      'Presentación en vivo de soluciones ante el jurado calificador y premiación de S/ 1,000 para el equipo ganador, más becas y créditos.',
+    start: '2026-12-05',
+    time: 'Demo Day 100% online en vivo',
+    startTime: '10:00',
+    endTime: '17:00',
+    mode: 'Virtual',
+    kind: 'final',
+    place: 'Transmisión online en vivo (Acceso exclusivo por WhatsApp AECODE)',
   },
 ];
 

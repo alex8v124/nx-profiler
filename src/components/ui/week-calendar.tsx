@@ -34,6 +34,7 @@ const compDarkTextColor: Record<CompetitionId, string> = {
   techy: '#047857',        // Verde esmeralda oscuro
   'aws-bootcamp': '#B45309', // Ámbar oscuro
   'ms-foundry': '#0369A1', // Azul oscuro
+  construthon: '#A21CAF',  // Fucsia oscuro
 };
 
 const alpha = (hex: string, a: number) => `${hex}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
