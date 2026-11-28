@@ -1,5 +1,4 @@
 export type CompetitionId =
-  | 'utp'
   | 'cajathon'
   | 'devfest'
   | 'techy'
@@ -50,19 +49,6 @@ export interface ScheduleEvent {
 }
 
 export const competitions: Competition[] = [
-  {
-    id: 'utp',
-    name: 'Hackathon UTP x El Comercio',
-    shortName: 'UTP x El Comercio',
-    edition: '8.ª Edición',
-    mode: 'Virtual',
-    focus: 'Software & Producto',
-    description:
-      'Sprint de desarrollo continuo para construir un MVP funcional, con sustentaciones eliminatorias y gran final por Zoom.',
-    color: '#3B82F6',
-    start: '2026-11-03',
-    end: '2026-11-17',
-  },
   {
     id: 'cajathon',
     name: 'Cajathon 2026',
@@ -153,102 +139,6 @@ export const competitions: Competition[] = [
 ];
 
 export const scheduleEvents: ScheduleEvent[] = [
-  // ───────────── UTP x El Comercio ─────────────
-  {
-    id: 'utp-induccion',
-    competition: 'utp',
-    title: 'Charla de inducción y revelación del reto',
-    description: 'Presentación oficial del reto vía Zoom (duración aprox. 1 hora).',
-    start: '2026-11-03',
-    time: '6:00 p. m.',
-    startTime: '18:00',
-    endTime: '19:00',
-    mode: 'Virtual',
-    kind: 'inicio',
-    place: 'Zoom',
-  },
-  {
-    id: 'utp-arranque',
-    competition: 'utp',
-    title: 'Arranque oficial del sprint',
-    description: 'Inicia el sprint de desarrollo continuo.',
-    start: '2026-11-06',
-    time: '7:00 p. m.',
-    startTime: '19:00',
-    endTime: '20:00',
-    mode: 'Virtual',
-    kind: 'inicio',
-  },
-  {
-    id: 'utp-sprint',
-    competition: 'utp',
-    title: 'Sprint de construcción del MVP',
-    description: 'Desarrollo y construcción del Producto Mínimo Viable.',
-    start: '2026-11-07',
-    end: '2026-11-08',
-    mode: 'Virtual',
-    kind: 'desarrollo',
-  },
-  {
-    id: 'utp-entrega',
-    competition: 'utp',
-    title: 'Entrega: congelamiento de código + video demo',
-    description: 'Cierre del sprint, código congelado en GitHub y video demo del MVP.',
-    start: '2026-11-08',
-    time: '7:00 p. m.',
-    startTime: '19:00',
-    endTime: '20:00',
-    mode: 'Virtual',
-    kind: 'entrega',
-    place: 'GitHub',
-  },
-  {
-    id: 'utp-slots',
-    competition: 'utp',
-    title: 'Espera de slots de pitch',
-    description: 'La organización asigna los turnos de sustentación.',
-    start: '2026-11-09',
-    mode: 'Virtual',
-    kind: 'evaluacion',
-  },
-  {
-    id: 'utp-pitch',
-    competition: 'utp',
-    title: 'Sustentaciones eliminatorias (pitch)',
-    description: 'Turnos de 5 a 10 min por Zoom desde las 7:00 p. m.',
-    start: '2026-11-10',
-    end: '2026-11-12',
-    time: 'desde 7:00 p. m.',
-    startTime: '19:00',
-    endTime: '22:00',
-    mode: 'Virtual',
-    kind: 'pitch',
-    place: 'Zoom',
-  },
-  {
-    id: 'utp-deliberacion',
-    competition: 'utp',
-    title: 'Deliberación del jurado',
-    description: 'Sin actividades requeridas para los participantes.',
-    start: '2026-11-13',
-    end: '2026-11-16',
-    mode: 'Virtual',
-    kind: 'evaluacion',
-  },
-  {
-    id: 'utp-final',
-    competition: 'utp',
-    title: 'Gran Final y premiación',
-    description: 'Gran final y premiación por Zoom.',
-    start: '2026-11-17',
-    time: '6:00 p. m.',
-    startTime: '18:00',
-    endTime: '20:00',
-    mode: 'Virtual',
-    kind: 'final',
-    place: 'Zoom',
-  },
-
   // ───────────── Cajathon ─────────────
   {
     id: 'cj-convocatoria',

@@ -8,7 +8,7 @@ import ThemeToggle from '@/components/ui/theme-toggle';
 export const metadata: Metadata = {
   title: 'Cronograma | Nodux',
   description:
-    'Agenda centralizada de las competencias, bootcamps y eventos de Nodux: Hackathon UTP x El Comercio, Cajathon, DevFest Callao, Bootcamp AWS, Microsoft Foundry Day, Techy Summer Lab y ConstruThon.',
+    'Agenda centralizada de las competencias, bootcamps y eventos de Nodux: Cajathon, DevFest Callao, Bootcamp AWS, Microsoft Foundry Day, Techy Summer Lab y ConstruThon.',
 };
 
 export default function SchedulePage() {
@@ -42,7 +42,7 @@ export default function SchedulePage() {
               Cronograma Maestro
             </h1>
             <p className="text-lg text-muted-foreground">
-              Todas las actividades, bootcamps y eventos tecnológicos de Nodux en un solo lugar: Hackathon UTP x El Comercio, Cajathon, DevFest Callao, Bootcamp AWS, Microsoft Foundry Day, Techy Summer Lab y ConstruThon.
+              Todas las actividades, bootcamps y eventos tecnológicos de Nodux en un solo lugar: Cajathon, DevFest Callao, Bootcamp AWS, Microsoft Foundry Day, Techy Summer Lab y ConstruThon.
               Sigue en tiempo real lo que estamos construyendo.
             </p>
           </div>

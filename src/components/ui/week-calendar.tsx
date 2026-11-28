@@ -28,7 +28,6 @@ const compName = Object.fromEntries(competitions.map((c) => [c.id, c.shortName])
 
 // Tonos oscuros para textos de competencia en modo claro (para que nunca se vean blancos/pálidos)
 const compDarkTextColor: Record<CompetitionId, string> = {
-  utp: '#1D4ED8',          // Azul oscuro
   cajathon: '#6D28D9',     // Púrpura oscuro
   devfest: '#B91C1C',      // Rojo oscuro
   techy: '#047857',        // Verde esmeralda oscuro
