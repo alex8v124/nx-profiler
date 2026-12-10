@@ -119,33 +119,47 @@ export default function Home() {
       <main className="flex-grow">
         {/* ──────────────────────── HERO ARQUITECTÓNICO ──────────────────────── */}
         <section className="nodux-hero-grid relative overflow-hidden">
+          {/* Subtle Ambient Living Blueprint Glow */}
+          <div
+            className="nodux-ambient-orb pointer-events-none absolute -top-24 left-[12%] h-[340px] w-[420px] rounded-full bg-primary/[0.08] blur-3xl dark:bg-primary/[0.16]"
+            aria-hidden="true"
+          />
+          <div
+            className="nodux-ambient-orb pointer-events-none absolute -bottom-24 right-[8%] h-[300px] w-[380px] rounded-full bg-accent/[0.08] blur-3xl dark:bg-accent/[0.14]"
+            style={{ animationDelay: '-4.5s' }}
+            aria-hidden="true"
+          />
+
           <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:min-h-[620px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-16">
-            {/* Hero Copy */}
+            {/* Hero Copy with Staggered Entrance Choreography */}
             <div className="relative z-10">
               <div
                 className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl bg-background/85 blur-xl"
                 aria-hidden="true"
               />
 
-              <div className="mb-5 flex items-center gap-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <div className="nodux-hero-enter nodux-delay-1 mb-5 flex items-center gap-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 <span>NODUX</span>
                 <span className="h-[1px] w-7 bg-primary" />
                 <span>INFRAESTRUCTURA B2B · LATAM &amp; EE.UU.</span>
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded border border-primary/25 bg-card/95 px-3 py-1.5 text-[11.5px] font-semibold text-primary shadow-xs">
-                <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
+              <div className="nodux-hero-enter nodux-delay-2 inline-flex items-center gap-2 rounded border border-primary/25 bg-card/95 px-3 py-1.5 text-[11.5px] font-semibold text-primary shadow-xs">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+                </span>
                 Ingeniería Grado Bancario · Cloud AWS · IA Aplicada
               </div>
 
-              <h1 className="mt-5 font-headline text-[38px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.03] tracking-[-0.045em] text-foreground">
+              <h1 className="nodux-hero-enter nodux-delay-3 mt-5 font-headline text-[38px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.03] tracking-[-0.045em] text-foreground">
                 Arquitectura modular y software transaccional{' '}
-                <span className="block text-primary">
-                  para operaciones B2B que escalan<span className="text-accent">.</span>
+                <span className="block bg-gradient-to-r from-primary via-sky-500 to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-text-gradient">
+                  para operaciones B2B que escalan.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-[520px] text-[15.5px] sm:text-base leading-[1.68] text-muted-foreground">
+              <p className="nodux-hero-enter nodux-delay-4 mt-5 max-w-[520px] text-[15.5px] sm:text-base leading-[1.68] text-muted-foreground">
                 Diseñamos infraestructura transaccional B2B, pipelines de datos, automatizaciones
                 con IA y arquitectura Cloud (AWS) para empresas y agencias que necesitan eliminar
                 cuellos de botella operativos y fugas de margen{' '}
@@ -155,18 +169,22 @@ export default function Home() {
                 .
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <DiagnosticTrigger variant="primary" label="Agendar Diagnóstico" />
+              <div className="nodux-hero-enter nodux-delay-5 mt-7 flex flex-wrap items-center gap-3">
+                <DiagnosticTrigger
+                  variant="primary"
+                  label="Agendar Diagnóstico"
+                  className="hover:-translate-y-0.5 active:translate-y-0"
+                />
                 <Link
                   href="#portafolio"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 >
                   <span>Explorar Portafolio</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/70 pt-5 text-xs text-muted-foreground">
+              <div className="nodux-hero-enter nodux-delay-6 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/70 pt-5 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
                   <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
                   Sistemas auditables en días, no en meses
@@ -191,11 +209,12 @@ export default function Home() {
             {heroPillars.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className={`flex items-center gap-3.5 py-5 sm:px-4 lg:py-6 ${
+                className={`nodux-hero-enter group flex items-center gap-3.5 py-5 transition-colors duration-200 hover:bg-primary/[0.025] sm:px-4 lg:py-6 ${
                   idx === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-border'
                 } ${idx === heroPillars.length - 1 ? 'lg:pr-0' : ''}`}
+                style={{ animationDelay: `${0.32 + idx * 0.08}s` }}
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
                   <PillarIcon name={pillar.icon} />
                 </span>
                 <div className="min-w-0">
@@ -224,7 +243,7 @@ export default function Home() {
               {capabilities.map((cap, idx) => (
                 <article
                   key={cap.code}
-                  className={`group flex flex-col rounded-xl border border-border border-t-2 border-t-primary/35 bg-card p-6 sm:p-7 transition-all duration-300 hover:border-t-primary hover:shadow-[0_16px_38px_-24px_rgba(24,69,138,0.45)] animate-on-scroll stagger-${(idx % 4) + 1}`}
+                  className={`group flex flex-col rounded-xl border border-border border-t-2 border-t-primary/35 bg-card p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:border-t-primary hover:shadow-[0_18px_40px_-22px_rgba(24,69,138,0.45)] animate-on-scroll stagger-${(idx % 4) + 1}`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
@@ -286,7 +305,7 @@ export default function Home() {
               {credentials.map((cred, idx) => (
                 <article
                   key={cred.title}
-                  className={`flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-md animate-on-scroll stagger-${idx + 1}`}
+                  className={`flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg animate-on-scroll stagger-${idx + 1}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">

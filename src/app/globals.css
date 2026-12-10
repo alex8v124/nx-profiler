@@ -129,7 +129,7 @@
   background-position: center;
 }
 
-/* OperationMap Circuit Signal Animation */
+/* OperationMap & Hero Enterprise Motion */
 @keyframes nodux-signal {
   0% {
     stroke-dashoffset: 110;
@@ -148,7 +148,7 @@
 @keyframes nodux-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -156,22 +156,173 @@
   }
 }
 
+@keyframes nodux-materialize {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nodux-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nodux-orbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+@keyframes nodux-spark-draw {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes nodux-beacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes nodux-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(24px, -16px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes nodux-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nodux-grid-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(350%);
+    opacity: 0;
+  }
+}
+
+.nodux-hero-enter {
+  animation: nodux-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nodux-materialize {
+  animation: nodux-materialize 0.85s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nodux-delay-1 { animation-delay: 0.05s; }
+.nodux-delay-2 { animation-delay: 0.12s; }
+.nodux-delay-3 { animation-delay: 0.19s; }
+.nodux-delay-4 { animation-delay: 0.27s; }
+.nodux-delay-5 { animation-delay: 0.35s; }
+.nodux-delay-6 { animation-delay: 0.43s; }
+.nodux-delay-7 { animation-delay: 0.52s; }
+
 .nodux-map-signal {
-  stroke-dasharray: 9 101;
-  animation: nodux-signal 1.5s 0.15s ease-out infinite;
+  stroke-dasharray: 10 100;
+  animation: nodux-signal 1.75s 0.1s ease-out infinite;
+}
+
+.nodux-map-signal-soft {
+  stroke-dasharray: 6 104;
+  animation: nodux-signal 2.9s 0.8s linear infinite;
+}
+
+.nodux-monogram-float {
+  animation: nodux-float 5.2s ease-in-out infinite;
+}
+
+.nodux-orbit-ring {
+  animation: nodux-orbit 12s linear infinite;
+}
+
+.nodux-spark-line {
+  stroke-dasharray: 180;
+  animation: nodux-spark-draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nodux-beacon-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodux-beacon 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.nodux-ambient-orb {
+  animation: nodux-ambient-drift 11s ease-in-out infinite;
+}
+
+.nodux-grid-scanline {
+  animation: nodux-grid-scan 8s linear infinite;
+}
+
+.nodux-tab-progress-bar {
+  transform-origin: left center;
+  animation: nodux-tab-progress 4.5s linear forwards;
 }
 
 .nodux-reading-enter {
-  animation: nodux-fade-up 0.28s ease-out both;
+  animation: nodux-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .nodux-hero-enter,
+  .nodux-materialize,
   .nodux-map-signal,
+  .nodux-map-signal-soft,
+  .nodux-monogram-float,
+  .nodux-orbit-ring,
+  .nodux-spark-line,
+  .nodux-beacon-ring,
+  .nodux-ambient-orb,
+  .nodux-grid-scanline,
+  .nodux-tab-progress-bar,
   .nodux-reading-enter {
-    animation: none;
+    animation: none !important;
   }
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Terminal, Database, Cloud } from 'lucide-react';
 
 interface MapLayer {
@@ -95,19 +95,32 @@ function LayerIcon({ type }: { type: MapLayer['icon'] }) {
 
 export default function OperationMap() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
   const layer = mapLayers[active];
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % mapLayers.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
     <div
-      className="relative min-w-0 overflow-hidden rounded-xl border border-[#4a74d6]/70 text-[#f4f8ff] shadow-[0_24px_56px_-22px_rgba(15,43,106,0.58),0_2px_10px_rgba(7,28,84,0.2)]"
+      className="nodux-materialize relative min-w-0 overflow-hidden rounded-xl border border-[#4a74d6]/70 text-[#f4f8ff] shadow-[0_24px_56px_-22px_rgba(15,43,106,0.58),0_2px_10px_rgba(7,28,84,0.2)] transition-shadow duration-300 hover:shadow-[0_28px_64px_-20px_rgba(37,99,235,0.48)]"
       style={{
         background:
           'radial-gradient(ellipse at 64% 12%, #295cca 0%, #14357e 52%, #0b204e 96%)',
       }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
       aria-label="Mapa operativo interactivo de arquitectura Nodux"
     >
       {/* Top Blueprint Telemetry Header */}
-      <div className="flex min-h-[44px] items-center justify-between border-b border-[#a4c5ff]/25 bg-[#0e265a]/75 px-4 font-mono text-[10px] font-semibold tracking-[0.13em] text-[#dfebff]">
+      <div className="flex min-h-[44px] items-center justify-between border-b border-[#a4c5ff]/25 bg-[#0e265a]/80 px-4 font-mono text-[10px] font-semibold tracking-[0.13em] text-[#dfebff]">
         <span className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-75" />
@@ -115,11 +128,22 @@ export default function OperationMap() {
           </span>
           NODUX // ARQUITECTURA B2B
         </span>
-        <span className="text-[#a8c5fb]">FIG. 01 · FINOPS</span>
+        <span className="flex items-center gap-2 text-[#a8c5fb]">
+          <span className="hidden sm:inline rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-[#cfe2ff]">
+            {paused ? 'INSPECCIÓN' : 'EN VIVO'}
+          </span>
+          <span>FIG. 01 · FINOPS</span>
+        </span>
       </div>
 
       {/* Isometric Blueprint Stage */}
-      <div className="nodux-operation-stage relative">
+      <div className="nodux-operation-stage relative overflow-hidden">
+        {/* Subtle Horizontal Blueprint Scan Sweep */}
+        <div
+          className="nodux-grid-scanline pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-sky-300/[0.08] to-transparent"
+          aria-hidden="true"
+        />
+
         <div className="pointer-events-none absolute inset-2.5 border border-[#aac7ff]/20" />
         <svg viewBox="0 0 600 324" className="relative block h-auto w-full overflow-visible" aria-hidden="true">
           <defs>
@@ -132,7 +156,14 @@ export default function OperationMap() {
               <stop stopColor="#5487f7" />
               <stop offset="1" stopColor="#183d9e" />
             </linearGradient>
+            <radialGradient id="nodux-floor-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={layer.color} stopOpacity="0.28" />
+              <stop offset="100%" stopColor={layer.color} stopOpacity="0" />
+            </radialGradient>
           </defs>
+
+          {/* Dynamic Layer Floor Glow */}
+          <ellipse cx="300" cy="186" rx="190" ry="66" fill="url(#nodux-floor-glow)" className="transition-all duration-500" />
 
           {/* Isometric Floor Grid */}
           <g fill="none" stroke="#b1ccff" strokeOpacity="0.22">
@@ -154,19 +185,32 @@ export default function OperationMap() {
               rx="259"
               ry="92"
               transform="rotate(-14 300 176)"
-              strokeDasharray="3 6"
+              strokeDasharray="4 8"
+              className="nodux-orbit-ring"
+              strokeOpacity="0.38"
             />
           </g>
 
           {/* Active & Standby Circuit Paths */}
           <g fill="none" strokeWidth="1.6" strokeLinejoin="round">
             {circuitPaths.map((path, i) => (
-              <path
-                key={path}
-                d={path}
-                stroke={active === i ? layer.color : '#7098ef'}
-                opacity={active === i ? 1 : 0.42}
-              />
+              <g key={path}>
+                <path
+                  d={path}
+                  stroke={active === i ? layer.color : '#7098ef'}
+                  opacity={active === i ? 1 : 0.42}
+                  className="transition-all duration-300"
+                />
+                {active !== i && (
+                  <path
+                    className="nodux-map-signal-soft"
+                    d={path}
+                    pathLength={100}
+                    stroke="#9bc2ff"
+                    strokeWidth="2"
+                  />
+                )}
+              </g>
             ))}
             <path
               key={active}
@@ -174,15 +218,16 @@ export default function OperationMap() {
               d={circuitPaths[active]}
               pathLength={100}
               stroke="#ffffff"
-              strokeWidth="3"
+              strokeWidth="3.2"
             />
           </g>
 
-          {/* Extruded 3D Monogram "N" */}
+          {/* Extruded 3D Monogram "N" with Gentle Levitation */}
           <g
+            className="nodux-monogram-float"
             strokeLinejoin="round"
             strokeWidth="1.1"
-            style={{ filter: 'drop-shadow(0 14px 14px rgba(7, 30, 109, 0.55))' }}
+            style={{ filter: 'drop-shadow(0 16px 16px rgba(7, 30, 109, 0.58))' }}
           >
             {markOutline.map((point, i) => {
               const next = markOutline[(i + 1) % markOutline.length];
@@ -224,7 +269,7 @@ export default function OperationMap() {
             })}
           </g>
 
-          {/* Endpoint Nodes */}
+          {/* Endpoint Nodes with Active Radar Beacon */}
           {circuitEnds.map(([x, y], i) => (
             <g
               key={`${x}-${y}`}
@@ -232,7 +277,10 @@ export default function OperationMap() {
               fill="none"
               stroke={active === i ? layer.color : '#7098ef'}
             >
-              <circle r="8.5" opacity={active === i ? '0.9' : '0.5'} />
+              {active === i && (
+                <circle r="10" stroke={layer.color} strokeWidth="1.5" className="nodux-beacon-ring" />
+              )}
+              <circle r="8.5" opacity={active === i ? '0.95' : '0.45'} />
               <rect
                 x="-2.5"
                 y="-2.5"
@@ -255,7 +303,10 @@ export default function OperationMap() {
         </svg>
 
         {/* Bottom-left Layer Pill */}
-        <div className="absolute bottom-3.5 left-4 flex items-center gap-2 border border-[#a4c5ff]/35 bg-[#102964]/95 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-[0.12em] text-[#e6efff] backdrop-blur-sm">
+        <div
+          key={layer.code}
+          className="nodux-reading-enter absolute bottom-3.5 left-4 flex items-center gap-2 border border-[#a4c5ff]/35 bg-[#102964]/95 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-[0.12em] text-[#e6efff] backdrop-blur-sm"
+        >
           <span className="inline-block h-1.5 w-1.5 rotate-45" style={{ backgroundColor: layer.color }} />
           {layer.code}
         </div>
@@ -272,7 +323,7 @@ export default function OperationMap() {
                 key={item.tab}
                 aria-pressed={isSelected}
                 onClick={() => setActive(i)}
-                className={`flex min-h-[36px] items-center justify-center gap-1.5 rounded-md border px-2 text-[11.5px] font-semibold transition-all duration-200 ${
+                className={`relative flex min-h-[38px] items-center justify-center gap-1.5 overflow-hidden rounded-md border px-2 text-[11.5px] font-semibold transition-all duration-200 ${
                   isSelected
                     ? 'border-[#cee3ff] bg-[#ddeaff] text-[#112961] shadow-sm'
                     : 'border-[#6888c3]/30 bg-[#142d5f] text-[#cfddf4] hover:border-[#9ebaf2] hover:bg-[#1a3874]'
@@ -280,6 +331,13 @@ export default function OperationMap() {
               >
                 <LayerIcon type={item.icon} />
                 <span className="truncate">{item.tab}</span>
+                {isSelected && !paused && (
+                  <span
+                    key={`prog-${active}`}
+                    className="nodux-tab-progress-bar absolute inset-x-0 bottom-0 h-[2.5px] bg-[#2563eb]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}
@@ -304,11 +362,13 @@ export default function OperationMap() {
             <svg viewBox="0 0 100 38" className="block h-7 w-full">
               <path d="M0 36H100M0 19H100" stroke="#5575b3" strokeOpacity="0.55" />
               <polyline
+                key={`spark-${active}`}
                 points={layer.line}
                 fill="none"
                 stroke={layer.color}
                 strokeWidth="2.2"
                 vectorEffect="non-scaling-stroke"
+                className="nodux-spark-line"
               />
             </svg>
             <span className="mt-1 inline-block font-mono text-[8px] font-semibold tracking-[0.11em] text-[#a5c1f0]">
