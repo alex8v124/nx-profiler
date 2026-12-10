@@ -4,62 +4,71 @@
 
 @layer base {
   :root {
-    /* Modo Claro (default si el sistema está en claro) — Slate Limpio #F8FAFC */
+    /* Modo Claro — Editorial Enterprise Slate #F8FAFC */
     --background: 210 40% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 217 91% 53%;
-    --primary_raw: 217 91% 53%;
+    --primary: 221 83% 53%;
+    --primary_raw: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 217 91% 53%;
-    --accent_raw: 217 91% 53%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 217 91% 53%;
-    --radius: 0.75rem;
-
-    --gradient-dark-black-hsl: 222 47% 4%;
-    --gradient-dark-metallic-blue-hsl: 222 47% 8%;
-    --gradient-dark-deep-purple-hsl: 222 47% 6%;
-
-    --shadow-primary-glow: hsla(217, 91%, 53%, 0.15);
-    --shadow-accent-glow-30: hsla(217, 91%, 53%, 0.15);
-    --shadow-accent-glow-40: hsla(217, 91%, 53%, 0.25);
-  }
-
-  .dark {
-    /* Modo Oscuro — Slate Profundo #0F172A base */
-    --background: 222 47% 11%;
-    --foreground: 214 32% 91%;
-    --card: 222 47% 14%;
-    --card-foreground: 214 32% 91%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 214 32% 91%;
-    --primary: 217 91% 53%;
-    --primary_raw: 217 91% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 214 32% 91%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 210 40% 95%;
+    --muted-foreground: 215 19% 35%;
     --accent: 199 89% 48%;
     --accent_raw: 199 89% 48%;
     --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 221 83% 53%;
+    --radius: 0.625rem;
+
+    /* Tokens editoriales Nodux (Figma Make base elevada) */
+    --nodux-band: #f1f5f9;
+    --nodux-blue-ink: #1d4ed8;
+    --nodux-blue-bg: #eff6ff;
+    --nodux-blue-line: #d6e6ff;
+    --nodux-grid: rgba(100, 134, 184, 0.14);
+
+    --shadow-primary-glow: hsla(221, 83%, 53%, 0.14);
+    --shadow-accent-glow-30: hsla(199, 89%, 48%, 0.15);
+    --shadow-accent-glow-40: hsla(199, 89%, 48%, 0.25);
+  }
+
+  .dark {
+    /* Modo Oscuro — Deep Navy Slate #0B1220 */
+    --background: 220 49% 8%;
+    --foreground: 210 40% 96%;
+    --card: 217 43% 12%;
+    --card-foreground: 210 40% 96%;
+    --popover: 217 43% 11%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 217 91% 60%;
+    --primary_raw: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 216 34% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 216 34% 16%;
+    --muted-foreground: 215 24% 72%;
+    --accent: 199 89% 54%;
+    --accent_raw: 199 89% 54%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 20%;
-    --input: 217 33% 20%;
-    --ring: 217 91% 53%;
+    --border: 215 32% 22%;
+    --input: 215 32% 22%;
+    --ring: 217 91% 60%;
+
+    --nodux-band: #0e1726;
+    --nodux-blue-ink: #9cc2ff;
+    --nodux-blue-bg: #142743;
+    --nodux-blue-line: #284570;
+    --nodux-grid: rgba(112, 148, 194, 0.12);
 
     --shadow-primary-glow: hsla(var(--primary_raw), 0.25);
     --shadow-accent-glow-30: hsla(var(--accent_raw), 0.25);
@@ -68,6 +77,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
   * {
     @apply border-border;
   }
@@ -75,14 +88,99 @@
     @apply font-body text-foreground antialiased bg-background;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
+  ::selection {
+    background: #c6dcff;
+    color: #132e5b;
+  }
+}
+
+/* Nodux Architectural Surfaces & Editorial Styles */
+.nodux-hero-grid {
+  background-image:
+    linear-gradient(90deg, var(--nodux-grid) 1px, transparent 1px),
+    linear-gradient(var(--nodux-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+}
+
+.nodux-band {
+  background-color: var(--nodux-band);
+}
+
+.nodux-portfolio-band {
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(37, 99, 235, 0.28), transparent 62%),
+    radial-gradient(ellipse at 12% 100%, rgba(14, 165, 233, 0.14), transparent 55%),
+    #0b1932;
+}
+
+.nodux-blueprint-cta {
+  background-color: #1543a1;
+  background-image:
+    linear-gradient(95deg, #0f3283 14%, rgba(22, 74, 176, 0.78) 78%),
+    linear-gradient(rgba(147, 185, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 185, 255, 0.28) 1px, transparent 1px);
+  background-size: auto, 26px 26px, 26px 26px;
+}
+
+.nodux-operation-stage {
+  background-image: radial-gradient(rgba(164, 197, 255, 0.36) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+/* OperationMap Circuit Signal Animation */
+@keyframes nodux-signal {
+  0% {
+    stroke-dashoffset: 110;
+    opacity: 0;
+  }
+  15%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -10;
+    opacity: 0;
+  }
+}
+
+@keyframes nodux-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nodux-map-signal {
+  stroke-dasharray: 9 101;
+  animation: nodux-signal 1.5s 0.15s ease-out infinite;
+}
+
+.nodux-reading-enter {
+  animation: nodux-fade-up 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nodux-map-signal,
+  .nodux-reading-enter {
+    animation: none;
+  }
 }
 
 /* Scroll-triggered animations */
 @layer utilities {
   .animate-on-scroll {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .animate-on-scroll.visible {
     opacity: 1;
@@ -90,8 +188,8 @@
   }
   .animate-on-scroll-left {
     opacity: 0;
-    transform: translateX(-60px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-36px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .animate-on-scroll-left.visible {
     opacity: 1;
@@ -99,8 +197,8 @@
   }
   .animate-on-scroll-right {
     opacity: 0;
-    transform: translateX(60px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(36px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .animate-on-scroll-right.visible {
     opacity: 1;
@@ -108,19 +206,19 @@
   }
   .animate-on-scroll-scale {
     opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .animate-on-scroll-scale.visible {
     opacity: 1;
     transform: scale(1);
   }
-  .stagger-1 { transition-delay: 0.1s; }
-  .stagger-2 { transition-delay: 0.2s; }
-  .stagger-3 { transition-delay: 0.3s; }
-  .stagger-4 { transition-delay: 0.4s; }
-  .stagger-5 { transition-delay: 0.5s; }
-  .stagger-6 { transition-delay: 0.6s; }
+  .stagger-1 { transition-delay: 0.06s; }
+  .stagger-2 { transition-delay: 0.12s; }
+  .stagger-3 { transition-delay: 0.18s; }
+  .stagger-4 { transition-delay: 0.24s; }
+  .stagger-5 { transition-delay: 0.3s; }
+  .stagger-6 { transition-delay: 0.36s; }
 }
 
 /* Custom global scrollbar (sleek and modern) */
@@ -146,24 +244,4 @@
 .no-scrollbar {
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
-}
-
-/* Entrada animada para elementos que se renderizan dinámicamente (filtros, vistas) */
-@keyframes fadeUpIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.fade-up {
-  animation: fadeUpIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-up {
-    animation: none;
-  }
 }

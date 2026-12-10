@@ -8,11 +8,11 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
 
 export const metadata: Metadata = {
-  title: 'Nodux',
+  title: 'Nodux — Arquitectura Modular, Software Transaccional & Datos B2B',
   description:
-    'Nodux combina consultoría de operaciones, ingeniería de datos y automatización para transformar la gestión de inventarios y procesos en pequeñas y medianas empresas.',
+    'Infraestructura transaccional B2B, pipelines de datos (PhyData AI), automatizaciones con IA, terminales Nodux Flow y arquitectura Cloud AWS para empresas y agencias en LATAM y EE.UU.',
   icons: {
-    icon: '/images/all_in_dev_sol.jpg',
+    icon: '/images/logo.jpg',
   },
 };
 
@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body className={`${inter.variable} ${spaceGrotesk.variable} font-body antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           {children}
           <Chatbot />
         </ThemeProvider>

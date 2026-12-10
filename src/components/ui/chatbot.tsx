@@ -13,10 +13,10 @@ interface Message {
 }
 
 const QUICK_PROMPTS = [
-  '¿Qué servicios ofrecen?',
-  '¿Quiénes conforman el equipo?',
-  'Proyectos destacados',
-  '¿Cómo solicitar una cotización?',
+  '¿Qué capacidades ofrece Nodux?',
+  '¿Cómo funciona Nodux Flow?',
+  'Respaldo técnico AWS & IBM',
+  '¿Cómo agendar un diagnóstico?',
 ];
 
 export default function Chatbot() {
@@ -28,7 +28,7 @@ export default function Chatbot() {
       id: 'welcome',
       role: 'assistant',
       content:
-        '¡Hola! 👋 Soy **Nodux AI**, tu asistente virtual.\n\n¿En qué puedo ayudarte hoy sobre nuestra consultoría de procesos, ingeniería de datos o desarrollo de software?',
+        '¡Hola! Soy **Nodux AI**, tu consultor técnico B2B.\n\n¿Qué te gustaría conocer sobre **PhyData AI**, terminales **Nodux Flow**, automatización con IA o arquitectura **Cloud AWS**?',
       timestamp: 'Ahora',
     },
   ]);

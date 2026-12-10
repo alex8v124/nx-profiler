@@ -1,375 +1,870 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, ArrowDown, Zap, ExternalLink, ArrowRight, Target, Eye, Lightbulb, Handshake, Award, Users, Shuffle, ShieldCheck, Briefcase, Linkedin, MessageCircle, Phone, CheckCircle2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { projects, teamMembers } from '@/lib/data';
-import ClientBackground from '@/components/ui/client-background';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  CalendarDays,
+  CheckCircle2,
+  Cloud,
+  Cpu,
+  Database,
+  ExternalLink,
+  Globe2,
+  Handshake,
+  Layers,
+  Lightbulb,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Shuffle,
+  Target,
+  Terminal,
+  Users,
+  Workflow,
+  Zap,
+} from 'lucide-react';
+import {
+  capabilities,
+  companyContact,
+  companyValues,
+  credentials,
+  heroPillars,
+  methodologySteps,
+  projects,
+  teamMembers,
+  techEcosystem,
+} from '@/lib/data';
+import SiteHeader from '@/components/ui/site-header';
+import OperationMap from '@/components/ui/operation-map';
+import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 import ScrollAnimations from '@/components/ui/scroll-animations';
-import ThemeToggle from '@/components/ui/theme-toggle';
+
+function PillarIcon({ name }: { name: (typeof heroPillars)[number]['icon'] }) {
+  const cls = 'h-5 w-5';
+  if (name === 'zap') return <Zap className={cls} />;
+  if (name === 'shield') return <ShieldCheck className={cls} />;
+  if (name === 'award') return <Award className={cls} />;
+  return <Cpu className={cls} />;
+}
+
+function CapabilityIcon({ name }: { name: (typeof capabilities)[number]['icon'] }) {
+  const cls = 'h-5 w-5';
+  if (name === 'database') return <Database className={cls} />;
+  if (name === 'workflow') return <Workflow className={cls} />;
+  if (name === 'terminal') return <Terminal className={cls} />;
+  return <Cloud className={cls} />;
+}
+
+function ValueIcon({ name }: { name: (typeof companyValues)[number]['icon'] }) {
+  const cls = 'h-4 w-4';
+  if (name === 'lightbulb') return <Lightbulb className={cls} />;
+  if (name === 'shield') return <ShieldCheck className={cls} />;
+  if (name === 'award') return <Award className={cls} />;
+  if (name === 'shuffle') return <Shuffle className={cls} />;
+  if (name === 'users') return <Users className={cls} />;
+  return <Handshake className={cls} />;
+}
+
+function SectionHeading({
+  kicker,
+  title,
+  description,
+  inverted = false,
+}: {
+  kicker: string;
+  title: string;
+  description: string;
+  inverted?: boolean;
+}) {
+  return (
+    <div
+      className={`mb-10 border-l-2 pl-4 sm:pl-5 ${
+        inverted ? 'border-[#7bb0ff]' : 'border-primary'
+      }`}
+    >
+      <div
+        className={`font-mono text-[11px] font-semibold uppercase tracking-[0.13em] ${
+          inverted ? 'text-[#9cc2ff]' : 'text-primary'
+        }`}
+      >
+        {kicker}
+      </div>
+      <h2
+        className={`mt-2 font-headline text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.08] tracking-[-0.04em] ${
+          inverted ? 'text-white' : 'text-foreground'
+        }`}
+      >
+        {title}
+      </h2>
+      <p
+        className={`mt-3 max-w-2xl text-sm sm:text-base leading-relaxed ${
+          inverted ? 'text-[#c1cfe5]' : 'text-muted-foreground'
+        }`}
+      >
+        {description}
+      </p>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div id="inicio" className="flex min-h-screen flex-col bg-background text-foreground">
       <ScrollAnimations />
-      <header className="sticky top-0 z-50 border-b border-primary/20 shadow-lg bg-background/80 backdrop-blur-xl">
-        <div className="container mx-auto flex items-center justify-between relative z-10 py-4 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative overflow-hidden rounded-md group-hover:ring-2 group-hover:ring-primary/50 transition-all duration-300">
-              <Image
-                src="/images/logo.jpg"
-                alt="Nodux Logo"
-                width={48}
-                height={48}
-                className="object-cover transform group-hover:scale-110 transition-transform duration-500"
-              />
-            </div>
-            <h1 className="text-2xl font-bold font-headline text-foreground group-hover:text-primary transition-colors duration-300">
-              Nodux
-            </h1>
-          </Link>
-          <nav className="hidden md:flex gap-8 items-center">
-            <Link href="#portfolio" className="font-medium text-muted-foreground hover:text-primary transition-colors">Portafolio</Link>
-            <Link href="#about" className="font-medium text-muted-foreground hover:text-primary transition-colors">Nosotros</Link>
-            <Link href="#team" className="font-medium text-muted-foreground hover:text-primary transition-colors">Equipo</Link>
-            <Link href="/cronograma" className="font-medium text-muted-foreground hover:text-primary transition-colors">Cronograma</Link>
-            <ThemeToggle />
-          </nav>
-          <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-foreground hover:text-primary hover:bg-primary/10 h-10 w-10">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Abrir menú</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="bg-card/95 backdrop-blur-xl border-l-primary/20">
-                <nav className="flex flex-col gap-6 mt-12">
-                  <Link href="#portfolio" className="text-xl font-medium text-foreground hover:text-primary transition-colors">Portafolio</Link>
-                  <Link href="#about" className="text-xl font-medium text-foreground hover:text-primary transition-colors">Nosotros</Link>
-                  <Link href="#team" className="text-xl font-medium text-foreground hover:text-primary transition-colors">Equipo</Link>
-                  <Link href="/cronograma" className="text-xl font-medium text-foreground hover:text-primary transition-colors">Cronograma</Link>
-                  <div className="pt-4 border-t border-border/40">
-                    <p className="text-xs uppercase font-semibold text-muted-foreground mb-3">Apariencia</p>
-                    <ThemeToggle variant="segmented" />
-                  </div>
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-grow">
-        <section className="relative h-screen flex items-center justify-center text-foreground overflow-hidden">
-          <ClientBackground />
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-20 mt-10">
-            <div className="inline-block p-3 mb-8 bg-primary/10 rounded-full shadow-[0_0_30px_rgba(37,99,235,0.3)] border border-primary/30 backdrop-blur-sm animate-on-scroll-scale visible">
-              <Image
-                src="/images/logo.jpg"
-                alt="Nodux Logo"
-                width={72}
-                height={72}
-                className="rounded-full object-cover"
+        {/* ──────────────────────── HERO ARQUITECTÓNICO ──────────────────────── */}
+        <section className="nodux-hero-grid relative overflow-hidden">
+          <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:min-h-[620px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-16">
+            {/* Hero Copy */}
+            <div className="relative z-10">
+              <div
+                className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl bg-background/85 blur-xl"
+                aria-hidden="true"
               />
+
+              <div className="mb-5 flex items-center gap-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                <span>NODUX</span>
+                <span className="h-[1px] w-7 bg-primary" />
+                <span>INFRAESTRUCTURA B2B · LATAM &amp; EE.UU.</span>
+              </div>
+
+              <div className="inline-flex items-center gap-2 rounded border border-primary/25 bg-card/95 px-3 py-1.5 text-[11.5px] font-semibold text-primary shadow-xs">
+                <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
+                Ingeniería Grado Bancario · Cloud AWS · IA Aplicada
+              </div>
+
+              <h1 className="mt-5 font-headline text-[38px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.03] tracking-[-0.045em] text-foreground">
+                Arquitectura modular y software transaccional{' '}
+                <span className="block text-primary">
+                  para operaciones B2B que escalan<span className="text-accent">.</span>
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-[520px] text-[15.5px] sm:text-base leading-[1.68] text-muted-foreground">
+                Diseñamos infraestructura transaccional B2B, pipelines de datos, automatizaciones
+                con IA y arquitectura Cloud (AWS) para empresas y agencias que necesitan eliminar
+                cuellos de botella operativos y fugas de margen{' '}
+                <strong className="font-semibold text-foreground">
+                  sin reemplazar su ERP actual
+                </strong>
+                .
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <DiagnosticTrigger variant="primary" label="Agendar Diagnóstico" />
+                <Link
+                  href="#portafolio"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+                >
+                  <span>Explorar Portafolio</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/70 pt-5 text-xs text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
+                  Sistemas auditables en días, no en meses
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe2 className="h-3.5 w-3.5 text-primary" />
+                  Lima, Perú · Remoto LATAM &amp; EE.UU.
+                </span>
+              </div>
             </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 font-headline tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to-r from-foreground via-primary to-accent animate-on-scroll visible stagger-1">
-              Soluciones que se adaptan a ti, <br className="hidden md:block" />tecnología que transforma.
-            </h2>
-            <p className="text-lg sm:text-xl md:text-2xl mb-12 max-w-4xl mx-auto font-body text-muted-foreground leading-relaxed animate-on-scroll visible stagger-2">
-              Nodux combina consultoría de operaciones, ingeniería de datos y automatización para transformar la gestión de inventarios y procesos en pequeñas y medianas empresas.
-            </p>
-            <div className="space-y-4 sm:space-y-0 sm:flex sm:justify-center sm:gap-6 animate-on-scroll visible stagger-3">
-              <Link
-                href="#portfolio"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-12 rounded-full shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(37,99,235,0.6)] transition-all duration-300 transform hover:-translate-y-1 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 text-base md:text-lg"
-              >
-                Ver Nuestro Trabajo <ArrowDown className="ml-2 h-5 w-5" />
-              </Link>
+
+            {/* Interactive 3D Isometric Operating Map */}
+            <div className="w-full">
+              <OperationMap />
             </div>
           </div>
         </section>
 
-        <section id="portfolio" className="py-24 relative">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-16 animate-on-scroll">
-              <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5 px-4 py-1 text-sm rounded-full">Proyectos Destacados</Badge>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline text-slate-950 dark:text-slate-100">
-                Nuestro Portafolio
-              </h2>
-              <p className="mt-6 text-lg text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">
-                Descubre algunos de los proyectos innovadores que hemos entregado, demostrando nuestra experticia y compromiso con la calidad.
-              </p>
+        {/* ──────────────────────── PILLAR PROOF BAND ──────────────────────── */}
+        <section className="border-y border-border bg-card">
+          <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 divide-y divide-border px-5 sm:grid-cols-2 sm:divide-y-0 sm:px-8 lg:grid-cols-4">
+            {heroPillars.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className={`flex items-center gap-3.5 py-5 sm:px-4 lg:py-6 ${
+                  idx === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-border'
+                } ${idx === heroPillars.length - 1 ? 'lg:pr-0' : ''}`}
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <PillarIcon name={pillar.icon} />
+                </span>
+                <div className="min-w-0">
+                  <strong className="block text-[13.5px] font-bold leading-snug text-foreground">
+                    {pillar.title}
+                  </strong>
+                  <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">
+                    {pillar.subtitle}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ──────────────────────── 01 / CAPACIDADES ──────────────────────── */}
+        <section id="capacidades" className="py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <SectionHeading
+              kicker="01 / CAPACIDADES"
+              title="Cuatro pilares de ingeniería orientados a negocio"
+              description="Combinamos ingeniería de grado bancario y biométrico con arquitectura orientada a ROI y FinOps para entregar soluciones modulares listas para producción."
+            />
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {capabilities.map((cap, idx) => (
+                <article
+                  key={cap.code}
+                  className={`group flex flex-col rounded-xl border border-border border-t-2 border-t-primary/35 bg-card p-6 sm:p-7 transition-all duration-300 hover:border-t-primary hover:shadow-[0_16px_38px_-24px_rgba(24,69,138,0.45)] animate-on-scroll stagger-${(idx % 4) + 1}`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <CapabilityIcon name={cap.icon} />
+                      </span>
+                      <span className="inline-flex items-center rounded border border-primary/20 bg-primary/5 px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-wider text-primary">
+                        {cap.badge}
+                      </span>
+                    </div>
+                    <span className="font-mono text-xs font-semibold tracking-widest text-muted-foreground">
+                      {cap.code}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-headline text-xl sm:text-2xl font-bold leading-tight tracking-[-0.03em] text-foreground">
+                    {cap.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {cap.description}
+                  </p>
+
+                  <ul className="mt-5 space-y-2 border-t border-border/70 pt-4 text-[13px] text-foreground/90">
+                    {cap.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-              {projects.map((project, index) => (
-                <Card key={project.id} className={`group flex flex-col h-full bg-card/90 backdrop-blur-sm border-border/60 hover:border-primary/50 shadow-lg hover:shadow-[0_10px_40px_-10px_var(--shadow-primary-glow)] transform hover:-translate-y-2 transition-all duration-500 overflow-hidden animate-on-scroll stagger-${(index % 4) + 1}`}>
-                  <CardHeader className="p-0">
-                    <Link href={`/portafolio/${project.id}`} className="block aspect-[16/10] relative w-full overflow-hidden bg-muted cursor-pointer" title={`Ver detalles de ${project.title}`}>
-                      {project.imageUrl ? (
-                        <Image src={project.imageUrl} alt={project.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-muted-foreground bg-secondary/30">
-                          <Image className="w-12 h-12 mb-2 opacity-50" src="/images/logo.jpg" alt="Placeholder" width={48} height={48} />
-                          <span className="text-sm font-medium">Sube imagen en /images/portfolio</span>
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
-                        <span className="text-white text-xs font-semibold px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center gap-1.5 shadow-md">
-                          Ver detalles <ArrowRight className="h-3 w-3" />
+          </div>
+        </section>
+
+        {/* ──────────────────────── 02 / RESPALDO TÉCNICO ──────────────────────── */}
+        <section id="respaldo" className="nodux-band border-y border-border py-16 sm:py-20">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <SectionHeading
+              kicker="02 / RESPALDO TÉCNICO"
+              title="Resultados auditables en escenarios de alta exigencia"
+              description="Experiencia comprobada en core transaccional, optimización algorítmica e inteligencia artificial aplicada sobre infraestructura Cloud."
+            />
+
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {credentials.map((cred, idx) => (
+                <article
+                  key={cred.title}
+                  className={`flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-md animate-on-scroll stagger-${idx + 1}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">
+                      {cred.label}
+                    </span>
+                    <span className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      {cred.source}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 font-headline text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-foreground">
+                    {cred.metric}
+                  </div>
+                  <h3 className="mt-2 font-headline text-lg font-bold leading-snug text-foreground">
+                    {cred.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {cred.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            {/* Stack & Ecosystem Strip */}
+            <div className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-6">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="shrink-0">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.13em] text-primary">
+                    ECOSISTEMA TECNOLÓGICO
+                  </span>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Arquitectura sobre estándares abiertos y nube Serverless
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {techEcosystem.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-medium text-foreground/90"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────── 03 / PORTAFOLIO (DARK BLUEPRINT BAND) ──────────────────────── */}
+        <section id="portafolio" className="nodux-portfolio-band border-b border-[#253e68] py-16 sm:py-20 lg:py-24 text-[#f2f6ff]">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionHeading
+                kicker="03 / PORTAFOLIO"
+                title="Soluciones desplegadas en producción"
+                description="Explora cómo aplicamos arquitectura frontend, ingeniería de software y diseño orientado a conversión en distintos sectores."
+                inverted
+              />
+              <Link
+                href="/portafolio"
+                className="mb-10 inline-flex shrink-0 items-center gap-1.5 self-start sm:self-end rounded-lg border border-[#35588c] bg-[#163058] px-4 py-2.5 text-xs font-semibold text-[#d6e6ff] transition-colors hover:border-[#6a99e2] hover:bg-[#1e3d6f] hover:text-white"
+              >
+                <span>Ver catálogo completo</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {projects.map((project, idx) => (
+                <article
+                  key={project.id}
+                  className={`group flex flex-col overflow-hidden rounded-xl border border-[#2b4570] bg-[#12223f] transition-all duration-300 hover:border-[#5b8ae0] hover:shadow-[0_24px_48px_-24px_rgba(3,10,28,0.85)] animate-on-scroll stagger-${(idx % 4) + 1}`}
+                >
+                  {/* Browser Frame Window Preview with Real Screenshot */}
+                  <Link
+                    href={`/portafolio/${project.id}`}
+                    className="block border-b border-[#263f67] bg-[#0d1a31] p-5 sm:p-6"
+                    title={`Ver detalles de ${project.title}`}
+                  >
+                    <div className="overflow-hidden rounded-lg border border-[#3c5988]/70 bg-[#0b1528] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.015]">
+                      {/* Window Chrome */}
+                      <div className="flex h-7 items-center gap-1.5 border-b border-[#294168] bg-[#132544] px-3">
+                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
+                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
+                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
+                        <span className="mx-auto pr-7 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-[#9eb9e4]">
+                          {project.windowLabel}
                         </span>
                       </div>
-                    </Link>
-                  </CardHeader>
-                  <CardContent className="p-8 flex-grow flex flex-col relative z-10 bg-gradient-to-b from-card/40 to-transparent">
-                    <Link href={`/portafolio/${project.id}`}>
-                      <div className="font-bold tracking-tight text-2xl mb-3 font-headline text-slate-950 dark:text-slate-100 group-hover:text-primary transition-colors">
-                        {project.title}
-                      </div>
-                    </Link>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-4 flex items-center">
-                      <Target className="w-4 h-4 mr-2 text-primary shrink-0" />
-                      <span className="text-slate-500 dark:text-slate-400 font-medium mr-1.5">Cliente:</span> {project.client}
-                    </p>
-                    
-                    <div className="mb-6">
-                      <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
 
-                    <div className="mt-auto space-y-6">
-                      <div>
-                        <h4 className="text-xs font-bold mb-2 text-slate-900 dark:text-slate-200 uppercase tracking-wider">Tecnologías</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {project.technologies.map((tech) => (
-                            <Badge key={tech} variant="secondary" className="bg-slate-100 text-slate-800 border-slate-200/80 hover:bg-slate-200 dark:bg-secondary dark:text-secondary-foreground dark:border-border/50 font-medium">
-                              {tech}
-                            </Badge>
-                          ))}
+                      {/* Real Screenshot */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a1426]">
+                        <Image
+                          src={project.imageUrl}
+                          alt={project.title}
+                          fill
+                          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#081226]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end justify-end p-3.5">
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-[#0b1932]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                            Ver caso de estudio <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
                         </div>
                       </div>
-                      <div className="flex gap-2">
+                    </div>
+                  </Link>
+
+                  {/* Project Info */}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded border border-[#35588c] bg-[#1a365f] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#abc9ff]">
+                        {project.sector}
+                      </span>
+                      <span className="text-xs text-[#95aed6]">{project.client}</span>
+                    </div>
+
+                    <Link href={`/portafolio/${project.id}`}>
+                      <h3 className="mt-3 font-headline text-2xl font-bold leading-snug tracking-[-0.03em] text-white transition-colors group-hover:text-[#8ab8ff]">
+                        {project.title}
+                      </h3>
+                    </Link>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#c1cfe5]">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-4 rounded-lg border border-[#243d66] bg-[#0e1c36]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#b7c9e6]">
+                      <span className="font-semibold text-[#9cc2ff]">Impacto: </span>
+                      {project.problemSolved}
+                    </div>
+
+                    <div className="mt-auto pt-5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded border border-[#2b4570] bg-[#0d1b33] px-2.5 py-1 text-[11px] font-medium text-[#c1cfe5]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#243d66] pt-4">
                         <Link
                           href={`/portafolio/${project.id}`}
-                          className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 rounded-md bg-primary hover:bg-primary/90 text-primary-foreground shadow-md"
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#3d639e] bg-[#1a3560] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#6da0f0] hover:bg-primary"
                         >
-                          Ver Detalles <ArrowRight className="h-4 w-4" />
+                          <span>Ver Detalles</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
+
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 rounded-md px-3 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 dark:bg-secondary/80 dark:hover:bg-secondary dark:text-secondary-foreground dark:border-border/50 shadow-sm hover:text-primary transition-colors"
-                            title="Visitar sitio web en vivo"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#9cc2ff] transition-colors hover:text-white hover:underline underline-offset-4"
                           >
-                            <span>En vivo</span>
-                            <ExternalLink className="h-4 w-4" />
+                            <span>Demo en vivo</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         )}
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <Separator className="container max-w-6xl mx-auto bg-primary/10" />
-
-        <section id="about" className="py-24 relative">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-20 animate-on-scroll">
-              <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5 px-4 py-1 text-sm rounded-full">ADN Nodux</Badge>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline text-foreground">
-                Sobre Nosotros
-              </h2>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-8 lg:gap-16 mb-24">
-              <div className="animate-on-scroll-left relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-accent rounded-2xl blur opacity-20" />
-                <Card className="relative bg-card/80 backdrop-blur-md border-primary/20 shadow-xl h-full p-2">
-                  <CardHeader>
-                    <CardTitle className="flex items-center text-3xl text-foreground font-headline">
-                      <div className="p-3 bg-primary/10 rounded-xl mr-4 border border-primary/20">
-                        <Target className="h-8 w-8 text-primary" />
-                      </div>
-                      Nuestra Misión
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground leading-relaxed text-lg">
-                      Conectamos la realidad física del negocio con la ingeniería de datos y la automatización. Entramos a la operación para ordenar inventarios, estandarizar flujos y reemplazar registros manuales o dispersos por herramientas digitales ligeras y tableros de control. Nuestro propósito es simple: ayudar a los dueños y gerentes a eliminar fugas de dinero por mermas o quiebres de stock, permitiéndoles tomar decisiones basadas en números y no en intuición.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-              
-              <div className="animate-on-scroll-right relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-accent to-primary rounded-2xl blur opacity-20" />
-                <Card className="relative bg-card/80 backdrop-blur-md border-accent/20 shadow-xl h-full p-2">
-                  <CardHeader>
-                    <CardTitle className="flex items-center text-3xl text-foreground font-headline">
-                      <div className="p-3 bg-accent/10 rounded-xl mr-4 border border-accent/20">
-                        <Eye className="h-8 w-8 text-accent" />
-                      </div>
-                      Nuestra Visión
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground leading-relaxed text-lg">
-                      Ser el laboratorio de eficiencia operativa para negocios que crecen. Actuamos como el puente tecnológico entre el comercio tradicional y los estándares de la industria moderna, diseñando soluciones modulares de higiene de datos, automatización de pedidos y visibilidad de inventarios hechas a la medida de la trinchera comercial.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-
-            <div className="text-center mb-16 animate-on-scroll">
-              <h3 className="text-3xl font-bold font-headline text-foreground">
-                Nuestros Valores
-              </h3>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {[
-                { icon: Lightbulb, title: 'Innovación continua', desc: 'Apostamos por ideas frescas, tecnologías emergentes y mejoras constantes.' },
-                { icon: Handshake, title: 'Compromiso', desc: 'Asumimos con responsabilidad cada reto, superando expectativas.' },
-                { icon: Award, title: 'Calidad', desc: 'Entregamos soluciones robustas, seguras y eficientes.' },
-                { icon: Users, title: 'Trabajo en equipo', desc: 'Creemos en la colaboración como pilar para lograr resultados.' },
-                { icon: Shuffle, title: 'Adaptabilidad', desc: 'Nos ajustamos con agilidad a los cambios del mercado.' },
-                { icon: ShieldCheck, title: 'Ética profesional', desc: 'Actuamos con integridad y transparencia en cada interacción.' },
-              ].map((value, idx) => (
-                <Card key={idx} className={`bg-card/40 backdrop-blur-sm border-border/50 hover:bg-card/80 hover:border-primary/40 shadow-lg transform hover:-translate-y-2 transition-all duration-300 p-8 flex flex-col animate-on-scroll stagger-${(idx % 6) + 1}`}>
-                  <div className="mb-6 inline-flex p-4 bg-primary/10 rounded-2xl border border-primary/20 w-fit">
-                    <value.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <h4 className="text-xl font-bold font-headline text-foreground mb-3">{value.title}</h4>
-                  <p className="text-muted-foreground leading-relaxed flex-grow">{value.desc}</p>
-                </Card>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        <Separator className="container max-w-6xl mx-auto bg-primary/10" />
+        {/* ──────────────────────── 04 / METODOLOGÍA + CRONOGRAMA ──────────────────────── */}
+        <section id="metodologia" className="py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <SectionHeading
+              kicker="04 / METODOLOGÍA"
+              title="Cómo construimos sistemas que sobreviven a la operación"
+              description="La mejor ingeniería no es la más compleja, sino la que destraba cuellos de botella reales y defiende cada decisión técnica en ROI medible."
+            />
 
-        <section id="team" className="py-24 relative overflow-hidden">
-          <div className="absolute top-0 right-0 -mr-40 -mt-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -ml-40 -mb-40 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-20 animate-on-scroll">
-              <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5 px-4 py-1 text-sm rounded-full">Talento Especializado</Badge>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-headline text-foreground">
-                Conoce a Nuestro Equipo
-              </h2>
-              <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-                Expertos en ingeniería de datos, operaciones industriales y desarrollo de software unidos por una misma visión.
-              </p>
-            </div>
-            
-            <div className="relative w-full max-w-7xl mx-auto animate-on-scroll-scale">
-              <Carousel opts={{ align: "start", loop: true }} className="w-full">
-                <CarouselContent className="-ml-4 md:-ml-8">
-                  {teamMembers.map((member) => (
-                    <CarouselItem key={member.id} className="pl-4 md:pl-8 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-                      <div className="h-full py-2">
-                        <Card className="group text-center bg-card/60 backdrop-blur-md border-border/50 hover:border-primary/40 hover:shadow-[0_10px_40px_-10px_var(--shadow-primary-glow)] transition-all duration-500 h-full flex flex-col relative overflow-hidden">
-                          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                          <CardHeader className="p-8 pb-4 relative z-10">
-                            <div className="relative w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-card shadow-xl group-hover:border-primary transition-colors duration-500">
-                               {member.imageUrl ? (
-                                 <Image src={member.imageUrl} alt={member.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                               ) : (
-                                 <div className="w-full h-full bg-secondary flex items-center justify-center text-xs text-muted-foreground">
-                                   Foto
-                                 </div>
-                               )}
-                            </div>
-                          </CardHeader>
-                          <CardContent className="px-6 pb-8 pt-2 flex flex-col flex-grow relative z-10">
-                            <div className="font-bold text-xl font-headline mb-2 text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                              {member.name}
-                            </div>
-                            <div className="text-sm font-semibold text-accent mb-4 flex items-center justify-center h-10">
-                              <span className="line-clamp-2">{member.role}</span>
-                            </div>
-                            
-                            <p className="text-sm text-muted-foreground mb-6 line-clamp-3 h-16">{member.bio}</p>
-                            
-                            <div className="mt-auto space-y-4">
-                              <div className="flex flex-wrap gap-2 justify-center">
-                                {member.specializations.slice(0,2).map((spec) => (
-                                  <Badge key={spec} variant="secondary" className="bg-secondary/50 text-xs py-0.5">
-                                    {spec}
-                                  </Badge>
-                                ))}
-                                {member.specializations.length > 2 && (
-                                  <Badge variant="secondary" className="bg-secondary/50 text-xs py-0.5">...</Badge>
-                                )}
-                              </div>
-                              
-                              {member.linkedinUrl && (
-                                <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary/50 text-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 mt-2">
-                                  <Linkedin className="h-5 w-5" />
-                                </a>
-                              )}
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <div className="hidden sm:block">
-                  <CarouselPrevious className="left-[-20px] lg:left-[-60px] bg-card border-border hover:bg-primary hover:text-primary-foreground" />
-                  <CarouselNext className="right-[-20px] lg:right-[-60px] bg-card border-border hover:bg-primary hover:text-primary-foreground" />
+            <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {methodologySteps.map((step, idx) => (
+                <li
+                  key={step.code}
+                  className={`border-t-2 border-primary/30 pt-5 transition-colors hover:border-primary animate-on-scroll stagger-${idx + 1}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded border border-primary/20 bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-bold text-primary">
+                      {step.code}
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-muted-foreground">
+                      {step.timeframe}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-headline text-xl font-bold leading-snug tracking-[-0.03em] text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            {/* Connected Master Schedule / Cronograma Bar */}
+            <div className="mt-10 flex flex-col gap-6 rounded-xl border border-border bg-card p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <CalendarDays className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-primary">
+                    AGENDA &amp; DESPLIEGUES ACTIVOS
+                  </div>
+                  <h3 className="mt-0.5 font-headline text-lg font-bold text-foreground">
+                    Cronograma Maestro Nodux
+                  </h3>
+                  <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
+                    Sigue en tiempo real nuestras competencias, talleres técnicos, bootcamps y
+                    actividades públicas.
+                  </p>
                 </div>
-              </Carousel>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 lg:gap-5">
+                <div className="hidden xl:flex items-center gap-4 border-r border-border pr-5">
+                  {methodologySteps.slice(0, 3).map((step) => (
+                    <div key={step.phase} className="border-l border-border pl-3 first:border-l-0 first:pl-0">
+                      <span className="block font-mono text-[10px] text-muted-foreground">
+                        {step.phase}
+                      </span>
+                      <strong className="text-xs font-bold text-foreground">
+                        {step.timeframe}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  href="/cronograma"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                >
+                  <span>Abrir Cronograma Maestro</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────── 05 / NOSOTROS (BENTO GRID) ──────────────────────── */}
+        <section id="nosotros" className="nodux-band border-y border-border py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <SectionHeading
+              kicker="05 / NOSOTROS"
+              title="ADN Nodux"
+              description="Ingeniería pragmática, criterio financiero y operación en terreno para empresas que exigen velocidad sin comprometer seguridad."
+            />
+
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              {/* Propósito / Misión (Highlighted Blue Card) */}
+              <article className="rounded-xl border border-primary/25 bg-primary/[0.06] dark:bg-primary/[0.12] p-6 sm:p-7 lg:col-span-6 animate-on-scroll-left">
+                <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/25 bg-card text-primary">
+                  <Target className="h-5 w-5" />
+                </span>
+                <div className="mt-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">
+                  PROPÓSITO OPERATIVO
+                </div>
+                <h3 className="mt-1.5 font-headline text-2xl font-bold tracking-[-0.03em] text-foreground">
+                  Infraestructura auditable sin frenar tu ERP
+                </h3>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                  Entramos directamente a los cuellos de botella de tu operación para ordenar
+                  inventarios, automatizar procesos críticos y proteger tu margen con datos en
+                  tiempo real. Reemplazamos fricción manual por sistemas ligeros, seguros y
+                  acoplados a tus canales existentes.
+                </p>
+              </article>
+
+              {/* Visión & Alcance */}
+              <article className="rounded-xl border border-border bg-card p-6 sm:p-7 lg:col-span-6 animate-on-scroll-right">
+                <span className="grid h-11 w-11 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <Layers className="h-5 w-5" />
+                </span>
+                <div className="mt-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">
+                  MODELO DE COLABORACIÓN
+                </div>
+                <h3 className="mt-1.5 font-headline text-2xl font-bold tracking-[-0.03em] text-foreground">
+                  Proyectos llave en mano y brazo técnico B2B
+                </h3>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
+                  Actuamos como laboratorio de eficiencia operativa y socio de ingeniería para
+                  empresas B2B y agencias en <strong className="font-semibold text-foreground">LATAM y EE.UU.</strong>,
+                  combinando velocidad de despliegue con arquitectura Cloud Serverless escalable.
+                </p>
+                <div className="mt-4 inline-flex items-center gap-2 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  {companyContact.location}
+                </div>
+              </article>
+
+              {/* Full-width Principios / Valores Bento Card */}
+              <article className="rounded-xl border border-border bg-card p-6 sm:p-7 lg:col-span-12 animate-on-scroll">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.42fr_1fr] lg:items-start">
+                  <div>
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.13em] text-primary">
+                      NUESTROS PRINCIPIOS
+                    </span>
+                    <h3 className="mt-1.5 font-headline text-2xl font-bold tracking-[-0.03em] text-foreground">
+                      Valores de ingeniería y negocio
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Estándares que guían cada arquitectura, integración y entrega con nuestros
+                      clientes.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {companyValues.map((val) => (
+                      <div
+                        key={val.title}
+                        className="rounded-lg border border-border bg-background p-4 transition-colors hover:border-primary/40"
+                      >
+                        <div className="flex items-center gap-2 text-primary">
+                          <ValueIcon name={val.icon} />
+                          <h4 className="text-[13px] font-bold text-foreground">{val.title}</h4>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                          {val.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────── 06 / EQUIPO DIRECTIVO ──────────────────────── */}
+        <section id="equipo" className="py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <SectionHeading
+              kicker="06 / LIDERAZGO"
+              title="Equipo fundador"
+              description="Dirección ejecutiva y arquitectura técnica directa: estrategia de procesos y ROI unida a ingeniería transaccional de grado bancario y Cloud AWS."
+            />
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {teamMembers.map((member, idx) => (
+                <article
+                  key={member.id}
+                  className={`group flex flex-col rounded-xl border border-border border-t-2 border-t-primary/40 bg-card p-6 sm:p-7 transition-all duration-300 hover:border-t-primary hover:shadow-xl animate-on-scroll stagger-${idx + 1}`}
+                >
+                  {/* Top Identity Row with 1:1 Crisp Portrait */}
+                  <div className="flex flex-col items-start gap-5 border-b border-border/70 pb-5 sm:flex-row sm:items-center">
+                    <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-border bg-muted shadow-md ring-1 ring-primary/15 sm:h-32 sm:w-32">
+                      <Image
+                        src={member.imageUrl}
+                        alt={member.name}
+                        fill
+                        className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        sizes="128px"
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <span className="inline-flex items-center rounded border border-primary/25 bg-primary/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-primary">
+                        {member.shortRole}
+                      </span>
+                      <h3 className="mt-2 font-headline text-xl sm:text-2xl font-bold leading-snug tracking-[-0.03em] text-foreground">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold leading-snug text-primary/90">
+                        {member.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Bio & Verifiable Highlights */}
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                    {member.bio}
+                  </p>
+
+                  <ul className="mt-4 mb-6 space-y-2 text-[13px] text-foreground/90">
+                    {member.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Footer Row: Specializations & LinkedIn */}
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {member.specializations.map((spec) => (
+                        <span
+                          key={spec}
+                          className="rounded border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                        >
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
+
+                    {member.linkedinUrl && (
+                      <a
+                        href={member.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                      >
+                        <Linkedin className="h-3.5 w-3.5" />
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ──────────────────────── FINAL BLUEPRINT CTA ──────────────────────── */}
+        <section className="pb-16 sm:pb-20">
+          <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+            <div className="nodux-blueprint-cta flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#3561bc] p-7 text-white shadow-xl sm:p-10 lg:flex-row lg:items-center lg:p-12">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d3e4ff]">
+                  <span className="h-1.5 w-1.5 rounded-[1px] bg-[#9cc2ff]" />
+                  DA EL PRIMER PASO · DIAGNÓSTICO B2B
+                </div>
+                <h2 className="mt-3 font-headline text-3xl sm:text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-white">
+                  ¿Listo para eliminar cuellos de botella sin reemplazar tu ERP?
+                </h2>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#e0eaff]">
+                  Agenda una sesión técnica de diagnóstico con el equipo fundador y recibe una
+                  hoja de ruta modular con impacto cuantificable.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <DiagnosticTrigger variant="inverted" label="Agendar Diagnóstico" />
+                <a
+                  href={companyContact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 mt-16 border-t border-border/20 bg-card/30">
-        <div className="container mx-auto text-center text-muted-foreground">
-          <p className="font-headline text-xl md:text-2xl text-primary mb-6">
-            “Soluciones que se adaptan a ti, tecnología que transforma.”
-          </p>
-          <div className="my-8">
-            <h3 className="text-md font-semibold text-foreground mb-4">Conéctate con Nosotros</h3>
-            <div className="flex justify-center items-center gap-6">
-              <a href="https://wa.me/51919620888" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" className="text-muted-foreground hover:text-accent transition-colors duration-300">
-                <MessageCircle className="h-7 w-7" />
+      {/* ──────────────────────── CORPORATE 4-COLUMN FOOTER ──────────────────────── */}
+      <footer className="border-t border-border bg-card pt-12 pb-20 sm:pb-24">
+        <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-8 pb-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_0.85fr_1.15fr]">
+            {/* Brand Column */}
+            <div>
+              <Link href="/" className="inline-flex items-center gap-2.5">
+                <div className="relative h-8 w-8 overflow-hidden rounded-lg border border-border">
+                  <Image src="/images/logo.jpg" alt="Nodux" fill className="object-cover" sizes="32px" />
+                </div>
+                <span className="font-headline text-2xl font-bold leading-none tracking-[-0.05em] text-foreground">
+                  Nodux<span className="text-primary">.</span>
+                </span>
+              </Link>
+              <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted-foreground">
+                {companyContact.tagline}
+              </p>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+                <span>{companyContact.location}</span>
+              </p>
+            </div>
+
+            {/* Soluciones */}
+            <div className="flex flex-col gap-2.5">
+              <h2 className="font-headline text-sm font-bold text-foreground">Soluciones</h2>
+              <Link href="#capacidades" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Capacidades &amp; PhyData AI
+              </Link>
+              <Link href="#capacidades" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Nodux Flow &amp; Commercial OS
+              </Link>
+              <Link href="#respaldo" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Respaldo Técnico
+              </Link>
+              <Link href="#metodologia" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Metodología FinOps
+              </Link>
+            </div>
+
+            {/* Compañía */}
+            <div className="flex flex-col gap-2.5">
+              <h2 className="font-headline text-sm font-bold text-foreground">Compañía</h2>
+              <Link href="#nosotros" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                ADN Nodux
+              </Link>
+              <Link href="#equipo" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Equipo Fundador
+              </Link>
+              <Link href="/portafolio" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Portafolio Completo
+              </Link>
+              <Link href="/cronograma" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+                Cronograma Maestro
+              </Link>
+            </div>
+
+            {/* Contacto Directo */}
+            <div className="flex flex-col gap-2.5">
+              <h2 className="font-headline text-sm font-bold text-foreground">Contacto Directo</h2>
+              <DiagnosticTrigger
+                variant="footer-link"
+                label="Solicitar diagnóstico técnico"
+                className="text-xs"
+              />
+              <a
+                href={`mailto:${companyContact.email}`}
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0" />
+                <span>{companyContact.email}</span>
               </a>
-              <a href="https://www.linkedin.com/company/nodux-b2b" target="_blank" rel="noopener noreferrer" aria-label="Visitar perfil de LinkedIn de Nodux" className="text-muted-foreground hover:text-primary transition-colors duration-300">
-                <Linkedin className="h-7 w-7" />
+              <a
+                href={companyContact.whatsappSimpleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>WhatsApp {companyContact.phoneDisplay}</span>
+              </a>
+              <a
+                href={companyContact.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Linkedin className="h-3.5 w-3.5 shrink-0" />
+                <span>LinkedIn · @nodux-b2b</span>
+                <ArrowUpRight className="h-3 w-3" />
               </a>
             </div>
           </div>
-          <p className="text-sm">© 2026 Nodux. Todos los derechos reservados.</p>
+
+          <div className="flex flex-col items-center justify-between gap-2 border-t border-border py-5 text-[11.5px] text-muted-foreground sm:flex-row">
+            <span>
+              © {new Date().getFullYear()} Nodux · Servicios y consultoría de TI · Fundada en{' '}
+              {companyContact.founded}.
+            </span>
+            <a href="#inicio" className="font-medium hover:text-primary transition-colors">
+              Volver arriba ↑
+            </a>
+          </div>
         </div>
       </footer>
 
+      {/* Floating WhatsApp Direct Channel */}
       <a
-        href="https://wa.me/51919620888"
+        href={companyContact.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 rounded-full shadow-lg z-50 flex items-center justify-center bg-[#10B981] hover:bg-[#059669] text-white transform hover:scale-110 transition-all duration-300 ease-in-out px-6 py-3 h-11 font-medium text-sm"
-        aria-label="Contactar por WhatsApp"
+        className="fixed bottom-6 right-6 z-40 inline-flex h-11 items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-600 px-5 text-xs font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-xl"
+        aria-label="Contactar a Nodux por WhatsApp"
       >
-        <MessageCircle className="mr-2 h-5 w-5" /> WhatsApp
+        <MessageCircle className="h-4 w-4" />
+        <span>WhatsApp</span>
       </a>
     </div>
   );

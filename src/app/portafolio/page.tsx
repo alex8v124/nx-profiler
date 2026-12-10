@@ -2,104 +2,137 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { projects } from '@/lib/data';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import ThemeToggle from '@/components/ui/theme-toggle';
+import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 
 export default function PortfolioPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-primary/30 shadow-xl bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors font-medium">
-            <ArrowLeft className="h-5 w-5" />
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1260px] items-center justify-between px-5 sm:px-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" />
             <span>Volver al Inicio</span>
           </Link>
-          <ThemeToggle />
+
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <div className="hidden sm:block">
+              <DiagnosticTrigger variant="nav" label="Agendar Diagnóstico" />
+            </div>
+          </div>
         </div>
       </header>
 
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-slate-950 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-primary dark:via-accent dark:to-primary">
+      <main className="mx-auto w-full max-w-[1260px] flex-grow px-5 py-14 sm:px-8 md:py-20">
+        <div className="mb-12 border-l-2 border-primary pl-5">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-primary">
+            PORTAFOLIO · CASOS EN PRODUCCIÓN
+          </div>
+          <h1 className="mt-2 font-headline text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-foreground">
             Nuestro Portafolio
           </h1>
-          <p className="text-xl text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">
-            Explora los casos de éxito donde la tecnología y el análisis de datos transformaron la operativa de nuestros clientes.
+          <p className="mt-3 max-w-2xl text-base text-muted-foreground leading-relaxed">
+            Soluciones web, comercio electrónico, plataformas educativas y portales B2B diseñados
+            para alto rendimiento, claridad ejecutiva y escalabilidad.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((project) => (
-            <Card key={project.id} className="group overflow-hidden bg-card/90 border-border/60 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 flex flex-col transform hover:-translate-y-2">
-              <CardHeader className="p-0">
-                <Link href={`/portafolio/${project.id}`} className="block aspect-video relative w-full overflow-hidden bg-muted cursor-pointer" title={`Ver detalles de ${project.title}`}>
-                  {project.imageUrl && project.imageUrl.startsWith('/') ? (
-                    <Image src={project.imageUrl} alt={project.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  ) : (
-                    <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground transition-transform duration-500 group-hover:scale-105">
-                      {project.title}
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                    <span className="text-white text-xs font-semibold px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center gap-1.5 shadow-md">
-                      Ver proyecto <ArrowRight className="h-3 w-3" />
+            <article
+              key={project.id}
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/50 hover:shadow-xl"
+            >
+              <Link
+                href={`/portafolio/${project.id}`}
+                className="block border-b border-border bg-muted/60 p-5"
+                title={`Ver detalles de ${project.title}`}
+              >
+                <div className="overflow-hidden rounded-lg border border-border bg-card shadow-md transition-transform duration-500 group-hover:-translate-y-1">
+                  <div className="flex h-7 items-center gap-1.5 border-b border-border bg-muted/80 px-3">
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+                    <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+                    <span className="mx-auto pr-7 font-mono text-[9.5px] font-semibold tracking-[0.13em] text-muted-foreground">
+                      {project.windowLabel}
                     </span>
                   </div>
-                </Link>
-              </CardHeader>
-              <CardContent className="p-6 flex-grow">
-                <Link href={`/portafolio/${project.id}`}>
-                  <div className="font-bold tracking-tight text-2xl mb-2 font-headline text-slate-950 dark:text-slate-100 group-hover:text-primary transition-colors">
-                    {project.title}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.title}
+                      fill
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
                   </div>
+                </div>
+              </Link>
+
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-primary">
+                    {project.sector}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{project.client}</span>
+                </div>
+
+                <Link href={`/portafolio/${project.id}`}>
+                  <h2 className="mt-3 font-headline text-2xl font-bold tracking-[-0.03em] text-foreground transition-colors group-hover:text-primary">
+                    {project.title}
+                  </h2>
                 </Link>
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-200 mb-2">
-                  <span className="text-slate-500 dark:text-slate-400 font-normal">Cliente:</span> {project.client}
-                </p>
-                <p className="text-base text-slate-700 dark:text-slate-300 line-clamp-3 leading-relaxed">
+
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {project.description}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.technologies.slice(0, 3).map((tech, idx) => (
-                    <Badge key={idx} variant="secondary" className="bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200 dark:bg-secondary/50 dark:text-secondary-foreground font-medium">
-                      {tech}
-                    </Badge>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <Badge variant="outline" className="border-slate-300 text-slate-800 dark:border-border dark:text-foreground font-medium">
-                      +{project.technologies.length - 3}
-                    </Badge>
-                  )}
+
+                <div className="mt-auto pt-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
+                    <Link
+                      href={`/portafolio/${project.id}`}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
+                    >
+                      <span>Ver Detalles</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3.5 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                      >
+                        <span>Demo en vivo</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </CardContent>
-              <CardFooter className="p-6 pt-0 flex gap-2">
-                <Link
-                  href={`/portafolio/${project.id}`}
-                  className="flex-1 inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 rounded-md px-3 bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
-                >
-                  Ver Proyecto Detalles
-                </Link>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm font-semibold ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 rounded-md px-3 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 dark:bg-secondary/80 dark:hover:bg-secondary dark:text-secondary-foreground dark:border-border/50 hover:text-primary transition-colors"
-                    title="Visitar sitio web en vivo"
-                  >
-                    <span>En vivo</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
-              </CardFooter>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
       </main>
 
-      <footer className="py-8 border-t border-border/20 text-center">
-        <p className="text-sm text-slate-600 dark:text-slate-400">© 2026 Nodux. Todos los derechos reservados.</p>
+      <footer className="border-t border-border bg-card py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Nodux · Servicios y consultoría de TI.
       </footer>
     </div>
   );

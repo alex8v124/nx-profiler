@@ -3,10 +3,9 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, User, Tag, CheckCircle2 } from 'lucide-react';
 import { projects } from '@/lib/data';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import ThemeToggle from '@/components/ui/theme-toggle';
+import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 
 export default async function ProjectPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
@@ -17,137 +16,141 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-primary/30 shadow-xl bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
-          <Link href="/portafolio" className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors font-medium">
-            <ArrowLeft className="h-5 w-5" />
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border bg-card/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1260px] items-center justify-between px-5 sm:px-8">
+          <Link
+            href="/portafolio"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" />
             <span>Volver al Portafolio</span>
           </Link>
-          <ThemeToggle />
+
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <div className="hidden sm:block">
+              <DiagnosticTrigger variant="nav" label="Agendar Diagnóstico" />
+            </div>
+          </div>
         </div>
       </header>
 
-      <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <div className="space-y-8">
+      <main className="mx-auto w-full max-w-[1260px] flex-grow px-5 py-12 sm:px-8 md:py-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-7">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 text-slate-950 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-primary dark:via-accent dark:to-primary">
+              <span className="inline-flex items-center rounded border border-primary/25 bg-primary/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                {project.sector}
+              </span>
+              <h1 className="mt-3 font-headline text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-foreground">
                 {project.title}
               </h1>
-              <p className="text-xl text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
             </div>
 
-            <Separator className="bg-border/50" />
+            <Separator />
 
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 mb-1">
+                <div className="mb-1 flex items-center gap-2 text-muted-foreground">
                   <User className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-semibold">Cliente</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider">Cliente</span>
                 </div>
-                <p className="font-bold text-slate-950 dark:text-slate-100 text-lg">{project.client}</p>
+                <p className="font-headline text-base font-bold text-foreground">{project.client}</p>
               </div>
               <div>
-                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 mb-1">
+                <div className="mb-1 flex items-center gap-2 text-muted-foreground">
                   <Tag className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-semibold">Categoría</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider">Categoría</span>
                 </div>
-                <p className="font-bold text-slate-950 dark:text-slate-100 text-lg">{project.imageHint}</p>
+                <p className="font-headline text-base font-bold text-foreground">{project.imageHint}</p>
               </div>
             </div>
 
-            <Separator className="bg-border/50" />
+            <Separator />
 
-            <div>
-              <h3 className="text-2xl font-bold font-headline mb-4 flex items-center gap-2 text-slate-950 dark:text-slate-100">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
-                Problema Resuelto
-              </h3>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+            <div className="rounded-xl border border-border bg-card p-5">
+              <h2 className="flex items-center gap-2 font-headline text-lg font-bold text-foreground">
+                <CheckCircle2 className="h-5 w-5 text-primary" />
+                <span>Problema Resuelto &amp; Impacto</span>
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
                 {project.problemSolved}
               </p>
             </div>
 
             <div>
-              <h3 className="text-lg font-bold mb-3 text-slate-950 dark:text-slate-100">Tecnologías Utilizadas</h3>
+              <h2 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                Stack Tecnológico
+              </h2>
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech, idx) => (
-                  <Badge key={idx} variant="secondary" className="px-3 py-1 text-sm bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 dark:bg-secondary/50 dark:text-secondary-foreground dark:border-border/50 font-medium">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground"
+                  >
                     {tech}
-                  </Badge>
+                  </span>
                 ))}
               </div>
             </div>
 
             {project.liveUrl && (
-              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <Button asChild size="lg" className="w-full sm:w-auto font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                    <span>Visitar Sitio en Vivo</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
+              <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-center">
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors truncate max-w-xs flex items-center gap-1.5 font-medium"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
                 >
-                  <span className="truncate">{project.liveUrl}</span>
+                  <span>Visitar Sitio en Vivo</span>
+                  <ExternalLink className="h-4 w-4" />
                 </a>
+                <DiagnosticTrigger variant="footer-link" label="Solicitar solución similar" className="px-2" />
               </div>
             )}
           </div>
 
-          <div className="lg:mt-4">
-            <div className="sticky top-24 aspect-[4/3] w-full rounded-xl overflow-hidden border border-slate-200 dark:border-border shadow-2xl shadow-primary/10 group bg-muted">
-              {project.imageUrl && project.imageUrl.startsWith('/') ? (
-                project.liveUrl ? (
+          <div className="lg:mt-2">
+            <div className="sticky top-24 overflow-hidden rounded-xl border border-border bg-card shadow-xl">
+              <div className="flex h-8 items-center gap-1.5 border-b border-border bg-muted/70 px-3.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
+                <span className="mx-auto pr-8 font-mono text-[10px] font-semibold tracking-[0.14em] text-muted-foreground">
+                  {project.windowLabel}
+                </span>
+              </div>
+              <div className="group relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <Image
+                  src={project.imageUrl}
+                  alt={project.title}
+                  fill
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full h-full relative cursor-pointer"
-                    title="Visitar sitio web en vivo"
+                    className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-lg border border-white/25 bg-[#0b1932]/85 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-primary"
                   >
-                    <Image 
-                      src={project.imageUrl} 
-                      alt={project.title} 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
-                    <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-md border border-white/20 text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-2 text-white shadow-lg group-hover:bg-primary group-hover:border-primary transition-all duration-300">
-                      <span>Ver proyecto en vivo</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </div>
+                    <span>Abrir demo en vivo</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                ) : (
-                  <>
-                    <Image 
-                      src={project.imageUrl} 
-                      alt={project.title} 
-                      fill 
-                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                  </>
-                )
-              ) : (
-                <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground text-xl">
-                  Imagen del Proyecto
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
       </main>
 
-      <footer className="py-8 border-t border-border/20 text-center">
-        <p className="text-sm text-slate-600 dark:text-slate-400">© 2026 Nodux. Todos los derechos reservados.</p>
+      <footer className="border-t border-border bg-card py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Nodux · Servicios y consultoría de TI.
       </footer>
     </div>
   );
