@@ -361,7 +361,7 @@ export default function Home() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
                 kicker="03 / PORTAFOLIO"
-                title="Soluciones desplegadas en producción"
+                title="Soluciones que impactan"
                 description="Explora cómo aplicamos arquitectura frontend, ingeniería de software y diseño orientado a conversión en distintos sectores."
                 inverted
               />

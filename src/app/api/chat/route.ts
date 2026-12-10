@@ -28,7 +28,7 @@ EQUIPO FUNDADOR:
 - Juan Alexander Miranda Quispe (Co-Founder & CTO): Software Engineer @ ZyTrust SA (biometría y core bancario), arquitecto de Nodux Flow y PhyData AI, Java/Spring Boot, AWS Serverless, microservicios y sistemas transaccionales.
 *(Para implementaciones mayores o especializadas, Nodux opera además con su red de partners de ingeniería.)*
 
-PORTAFOLIO EN PRODUCCIÓN:
+PORTAFOLIO — SOLUCIONES QUE IMPACTAN:
 - Plataforma E-Commerce Nodux (Angular, TypeScript, Tailwind CSS, RxJS) — https://nx-e-commerce.vercel.app/
 - Nodux Educa - EdTech LMS (Next.js, React, TypeScript, Tailwind CSS) — https://nx-educa.vercel.app/
 - Portal Automotriz NX-7 PHEV (JavaScript, HTML5, CSS3) — https://nx-aut.vercel.app/
@@ -162,7 +162,7 @@ function getKnowledgeBaseResponse(query: string): string {
     q.includes('demo')
   ) {
     return (
-      '**Portafolio desplegado en producción por Nodux:**\n\n' +
+      '**Soluciones que impactan — Portafolio de Nodux:**\n\n' +
       '1. **Plataforma E-Commerce Nodux** — https://nx-e-commerce.vercel.app/\n' +
       '2. **Nodux Educa (EdTech LMS)** — https://nx-educa.vercel.app/\n' +
       '3. **Portal Automotriz NX-7 PHEV** — https://nx-aut.vercel.app/\n' +
