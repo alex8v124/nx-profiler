@@ -47,6 +47,8 @@ function PillarIcon({ name }: { name: (typeof heroPillars)[number]['icon'] }) {
   if (name === 'zap') return <Zap className={cls} />;
   if (name === 'shield') return <ShieldCheck className={cls} />;
   if (name === 'award') return <Award className={cls} />;
+  if (name === 'terminal') return <Terminal className={cls} />;
+  if (name === 'database') return <Database className={cls} />;
   return <Cpu className={cls} />;
 }
 
@@ -203,28 +205,46 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ──────────────────────── PILLAR PROOF BAND ──────────────────────── */}
-        <section className="border-y border-border bg-card">
-          <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 divide-y divide-border px-5 sm:grid-cols-2 sm:divide-y-0 sm:px-8 lg:grid-cols-4">
-            {heroPillars.map((pillar, idx) => (
+        {/* ──────────────────────── PILLAR PROOF CONTINUOUS MARQUEE ──────────────────────── */}
+        <section
+          aria-label="Pilares de respaldo técnico de Nodux"
+          className="relative overflow-hidden border-y border-border bg-card"
+        >
+          {/* Smooth Edge Fades */}
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-card to-transparent sm:w-24"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-card to-transparent sm:w-24"
+            aria-hidden="true"
+          />
+
+          <div className="nodux-marquee-track">
+            {[0, 1].map((dupIndex) => (
               <div
-                key={pillar.title}
-                className={`nodux-hero-enter group flex items-center gap-3.5 py-5 transition-colors duration-200 hover:bg-primary/[0.025] sm:px-4 lg:py-6 ${
-                  idx === 0 ? 'lg:pl-0' : 'lg:border-l lg:border-border'
-                } ${idx === heroPillars.length - 1 ? 'lg:pr-0' : ''}`}
-                style={{ animationDelay: `${0.32 + idx * 0.08}s` }}
+                key={dupIndex}
+                aria-hidden={dupIndex === 1}
+                className="flex shrink-0 items-stretch"
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <PillarIcon name={pillar.icon} />
-                </span>
-                <div className="min-w-0">
-                  <strong className="block text-[13.5px] font-bold leading-snug text-foreground">
-                    {pillar.title}
-                  </strong>
-                  <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">
-                    {pillar.subtitle}
-                  </span>
-                </div>
+                {heroPillars.map((pillar) => (
+                  <div
+                    key={`${dupIndex}-${pillar.title}`}
+                    className="group flex w-[310px] sm:w-[345px] shrink-0 items-center gap-3.5 border-r border-border px-6 py-5 sm:py-6 transition-colors duration-200 hover:bg-primary/[0.03]"
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <PillarIcon name={pillar.icon} />
+                    </span>
+                    <div className="min-w-0">
+                      <strong className="block text-[13.5px] font-bold leading-snug text-foreground">
+                        {pillar.title}
+                      </strong>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-muted-foreground">
+                        {pillar.subtitle}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
           </div>

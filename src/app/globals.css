@@ -244,6 +244,22 @@
   }
 }
 
+@keyframes nodux-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nodux-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nodux-marquee 36s linear infinite;
+  will-change: transform;
+}
+
 .nodux-hero-enter {
   animation: nodux-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -321,6 +337,7 @@
   .nodux-ambient-orb,
   .nodux-grid-scanline,
   .nodux-tab-progress-bar,
+  .nodux-marquee-track,
   .nodux-reading-enter {
     animation: none !important;
   }

@@ -85,6 +85,16 @@ export const heroPillars = [
     title: 'Finalistas IEEE IBM Quantum',
     subtitle: '-27.04% en costos logísticos sobre 4,150 variables',
   },
+  {
+    icon: 'terminal' as const,
+    title: 'Nodux Flow · PWA <150 KB',
+    subtitle: 'Cotizaciones desde WhatsApp en <10s y RUC/SUNAT <300ms',
+  },
+  {
+    icon: 'database' as const,
+    title: 'PhyData AI · OCR + LLMs',
+    subtitle: 'Pipelines ETL con sanitización PII y BI en tiempo real',
+  },
 ];
 
 export const capabilities: Capability[] = [
