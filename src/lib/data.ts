@@ -14,6 +14,13 @@ export interface Project {
   architectureHighlights?: string[];
   problemSolved: string;
   liveUrl?: string;
+  /** Gama de color propia de cada solución (se usa en la vitrina vertical). */
+  theme?: {
+    accent: string;
+    soft: string;
+    surface: string;
+    border: string;
+  };
 }
 
 export interface TeamMember {
@@ -298,6 +305,7 @@ export const projects: Project[] = [
     problemSolved:
       'Evita que evaluaciones y presupuestos entregados se enfríen por falta de un siguiente paso claro o un responsable asignado.',
     liveUrl: 'https://puquio-landing.vercel.app/',
+    theme: { accent: '#3ecf8e', soft: '#c9f2dd', surface: '#0c2a22', border: '#1f5a45' },
   },
   {
     id: 6,
@@ -321,6 +329,7 @@ export const projects: Project[] = [
     problemSolved:
       'Recupera horas muertas por cancelaciones de último minuto y visibiliza tratamientos de alto valor que se enfrían sin seguimiento.',
     liveUrl: 'https://sillon-vivo-v4.vercel.app/',
+    theme: { accent: '#f0564f', soft: '#ffd4d1', surface: '#2a1214', border: '#5e2428' },
   },
   {
     id: 7,
@@ -344,6 +353,7 @@ export const projects: Project[] = [
     problemSolved:
       'Reduce la revisión manual de comprobantes informales en obra y alerta sobrecostos o inconsistencias antes de autorizar un pago.',
     liveUrl: 'https://ct-037-nodux.vercel.app/',
+    theme: { accent: '#f5a524', soft: '#ffe7bd', surface: '#2a1f0c', border: '#5e4519' },
   },
 
   // ───────────── DEMOS INTERACTIVAS & PORTAFOLIO WEB ─────────────

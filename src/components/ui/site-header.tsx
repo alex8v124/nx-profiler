@@ -9,13 +9,10 @@ import ThemeToggle from '@/components/ui/theme-toggle';
 import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 
 const navLinks = [
-  { label: 'Capacidades', href: '#capacidades' },
-  { label: 'Respaldo', href: '#respaldo' },
-  { label: 'Soluciones', href: '#portafolio' },
-  { label: 'Metodología', href: '#metodologia' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Equipo', href: '#equipo' },
-  { label: 'Cronograma', href: '/cronograma' },
+  { label: 'Inicio', href: '/' },
+  { label: 'Productos', href: '/#portafolio' },
+  { label: 'Metodología', href: '/#metodologia' },
+  { label: 'Nosotros', href: '/nosotros' },
 ];
 
 export default function SiteHeader() {
@@ -40,12 +37,12 @@ export default function SiteHeader() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-8">
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
             >
               {item.label}
             </Link>
@@ -60,7 +57,7 @@ export default function SiteHeader() {
           </div>
 
           {/* Mobile Drawer */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
                 <Button

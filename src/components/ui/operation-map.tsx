@@ -312,7 +312,8 @@ export default function OperationMap() {
 
       {/* Interactive Layer Console */}
       <div className="border-t border-[#a4c5ff]/25 bg-[#0c1f48] px-4 py-3.5">
-        <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Pilares operativos de Nodux">
+        {/* Indicador de pilares: lectura en progreso, no botones */}
+        <div className="grid grid-cols-3 gap-3" role="group" aria-label="Pilares operativos de Nodux">
           {mapLayers.map((item, i) => {
             const isSelected = active === i;
             return (
@@ -320,22 +321,30 @@ export default function OperationMap() {
                 type="button"
                 key={item.tab}
                 aria-pressed={isSelected}
+                aria-label={`Ver pilar ${item.tab}`}
                 onClick={() => setActive(i)}
-                className={`relative flex min-h-[38px] items-center justify-center gap-1.5 overflow-hidden rounded-md border px-2 text-[11.5px] font-semibold transition-all duration-200 ${
-                  isSelected
-                    ? 'border-[#cee3ff] bg-[#ddeaff] text-[#112961] shadow-sm'
-                    : 'border-[#6888c3]/30 bg-[#142d5f] text-[#cfddf4] hover:border-[#9ebaf2] hover:bg-[#1a3874]'
-                }`}
+                className="group/pill flex min-w-0 flex-col items-start gap-1.5 text-left"
               >
-                <LayerIcon type={item.icon} />
-                <span className="truncate">{item.tab}</span>
-                {isSelected && !paused && (
-                  <span
-                    key={`prog-${active}`}
-                    className="nodux-tab-progress-bar absolute inset-x-0 bottom-0 h-[2.5px] bg-[#2563eb]"
-                    aria-hidden="true"
-                  />
-                )}
+                <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-[#6888c3]/30">
+                  {isSelected && (
+                    <span
+                      key={`prog-${active}-${paused}`}
+                      className={`absolute inset-y-0 left-0 rounded-full ${
+                        paused ? 'w-full' : 'nodux-tab-progress-bar w-full'
+                      }`}
+                      style={{ backgroundColor: item.color }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
+                <span
+                  className={`flex items-center gap-1.5 text-[11px] font-semibold transition-colors ${
+                    isSelected ? 'text-white' : 'text-[#9fb4da] group-hover/pill:text-[#dbe7ff]'
+                  }`}
+                >
+                  <LayerIcon type={item.icon} />
+                  <span className="truncate">{item.tab}</span>
+                </span>
               </button>
             );
           })}
