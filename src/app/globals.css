@@ -260,6 +260,13 @@
   will-change: transform;
 }
 
+/* Se detiene cuando el usuario señala, enfoca o toca una tarjeta para leerla */
+.nodux-marquee-track:hover,
+.nodux-marquee-track:focus-within,
+.nodux-marquee-track:active {
+  animation-play-state: paused;
+}
+
 .nodux-hero-enter {
   animation: nodux-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
