@@ -34,11 +34,13 @@ import {
   heroPillars,
   methodologySteps,
   projects,
+  studioLoop,
   teamMembers,
   techEcosystem,
 } from '@/lib/data';
 import SiteHeader from '@/components/ui/site-header';
 import OperationMap from '@/components/ui/operation-map';
+import PortfolioShowcase from '@/components/ui/portfolio-showcase';
 import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 import ScrollAnimations from '@/components/ui/scroll-animations';
 
@@ -141,9 +143,9 @@ export default function Home() {
               />
 
               <div className="nodux-hero-enter nodux-delay-1 mb-5 flex items-center gap-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                <span>NODUX</span>
+                <span>ESTUDIO TECNOLÓGICO B2B</span>
                 <span className="h-[1px] w-7 bg-primary" />
-                <span>INFRAESTRUCTURA B2B · LATAM &amp; EE.UU.</span>
+                <span>LIMA, PERÚ · LATAM &amp; EE.UU.</span>
               </div>
 
               <div className="nodux-hero-enter nodux-delay-2 inline-flex items-center gap-2 rounded border border-primary/25 bg-card/95 px-3 py-1.5 text-[11.5px] font-semibold text-primary shadow-xs">
@@ -151,7 +153,7 @@ export default function Home() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                 </span>
-                Ingeniería Grado Bancario · Cloud AWS · IA Aplicada
+                Core Modular · Grado Bancario · Cloud AWS · IA Aplicada
               </div>
 
               <h1 className="nodux-hero-enter nodux-delay-3 mt-5 font-headline text-[38px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.03] tracking-[-0.045em] text-foreground">
@@ -162,11 +164,11 @@ export default function Home() {
               </h1>
 
               <p className="nodux-hero-enter nodux-delay-4 mt-5 max-w-[520px] text-[15.5px] sm:text-base leading-[1.68] text-muted-foreground">
-                Diseñamos infraestructura transaccional B2B, pipelines de datos, automatizaciones
-                con IA y arquitectura Cloud (AWS) para empresas y agencias que necesitan eliminar
-                cuellos de botella operativos y fugas de margen{' '}
+                Diseñamos soluciones verticales propias, pipelines ETL/IDP, automatizaciones con IA
+                y arquitectura Cloud Serverless (AWS) para eliminar fugas de margen y cuellos de
+                botella operativos{' '}
                 <strong className="font-semibold text-foreground">
-                  sin reemplazar su ERP actual
+                  sin reemplazar tu ERP actual
                 </strong>
                 .
               </p>
@@ -181,7 +183,7 @@ export default function Home() {
                   href="#portafolio"
                   className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
                 >
-                  <span>Explorar Portafolio</span>
+                  <span>Explorar Soluciones</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -375,14 +377,14 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ──────────────────────── 03 / PORTAFOLIO (DARK BLUEPRINT BAND) ──────────────────────── */}
+        {/* ──────────────────────── 03 / SOLUCIONES & PORTAFOLIO (DARK BLUEPRINT BAND) ──────────────────────── */}
         <section id="portafolio" className="nodux-portfolio-band border-b border-[#253e68] py-16 sm:py-20 lg:py-24 text-[#f2f6ff]">
           <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
-                kicker="03 / PORTAFOLIO"
+                kicker="03 / SOLUCIONES & PORTAFOLIO"
                 title="Soluciones que impactan"
-                description="Explora cómo aplicamos arquitectura frontend, ingeniería de software y diseño orientado a conversión en distintos sectores."
+                description="Productos verticales propios (PUQUIO, Sillón Vivo, Nodux Valoriza) y plataformas web demostrativas, diferenciados con transparencia según su estado real."
                 inverted
               />
               <Link
@@ -394,119 +396,17 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {projects.map((project, idx) => (
-                <article
-                  key={project.id}
-                  className={`group flex flex-col overflow-hidden rounded-xl border border-[#2b4570] bg-[#12223f] transition-all duration-300 hover:border-[#5b8ae0] hover:shadow-[0_24px_48px_-24px_rgba(3,10,28,0.85)] animate-on-scroll stagger-${(idx % 4) + 1}`}
-                >
-                  {/* Browser Frame Window Preview with Real Screenshot */}
-                  <Link
-                    href={`/portafolio/${project.id}`}
-                    className="block border-b border-[#263f67] bg-[#0d1a31] p-5 sm:p-6"
-                    title={`Ver detalles de ${project.title}`}
-                  >
-                    <div className="overflow-hidden rounded-lg border border-[#3c5988]/70 bg-[#0b1528] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-[1.015]">
-                      {/* Window Chrome */}
-                      <div className="flex h-7 items-center gap-1.5 border-b border-[#294168] bg-[#132544] px-3">
-                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
-                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
-                        <span className="h-2 w-2 rounded-full bg-[#52709e]" />
-                        <span className="mx-auto pr-7 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-[#9eb9e4]">
-                          {project.windowLabel}
-                        </span>
-                      </div>
-
-                      {/* Real Screenshot */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a1426]">
-                        <Image
-                          src={project.imageUrl}
-                          alt={project.title}
-                          fill
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#081226]/75 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end justify-end p-3.5">
-                          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-[#0b1932]/85 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
-                            Ver caso de estudio <ArrowRight className="h-3.5 w-3.5" />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-
-                  {/* Project Info */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded border border-[#35588c] bg-[#1a365f] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#abc9ff]">
-                        {project.sector}
-                      </span>
-                      <span className="text-xs text-[#95aed6]">{project.client}</span>
-                    </div>
-
-                    <Link href={`/portafolio/${project.id}`}>
-                      <h3 className="mt-3 font-headline text-2xl font-bold leading-snug tracking-[-0.03em] text-white transition-colors group-hover:text-[#8ab8ff]">
-                        {project.title}
-                      </h3>
-                    </Link>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#c1cfe5]">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-4 rounded-lg border border-[#243d66] bg-[#0e1c36]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#b7c9e6]">
-                      <span className="font-semibold text-[#9cc2ff]">Impacto: </span>
-                      {project.problemSolved}
-                    </div>
-
-                    <div className="mt-auto pt-5">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded border border-[#2b4570] bg-[#0d1b33] px-2.5 py-1 text-[11px] font-medium text-[#c1cfe5]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#243d66] pt-4">
-                        <Link
-                          href={`/portafolio/${project.id}`}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#3d639e] bg-[#1a3560] px-3.5 text-xs font-semibold text-white transition-colors hover:border-[#6da0f0] hover:bg-primary"
-                        >
-                          <span>Ver Detalles</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#9cc2ff] transition-colors hover:text-white hover:underline underline-offset-4"
-                          >
-                            <span>Demo en vivo</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <PortfolioShowcase items={projects} />
           </div>
         </section>
 
-        {/* ──────────────────────── 04 / METODOLOGÍA + CRONOGRAMA ──────────────────────── */}
+        {/* ──────────────────────── 04 / METODOLOGÍA + MODELO ESTUDIO + CRONOGRAMA ──────────────────────── */}
         <section id="metodologia" className="py-16 sm:py-20 lg:py-24">
           <div className="mx-auto w-full max-w-[1260px] px-5 sm:px-8">
             <SectionHeading
-              kicker="04 / METODOLOGÍA"
-              title="Cómo construimos sistemas que sobreviven a la operación"
-              description="La mejor ingeniería no es la más compleja, sino la que destraba cuellos de botella reales y defiende cada decisión técnica en ROI medible."
+              kicker="04 / METODOLOGÍA & MODELO"
+              title="Del cuello de botella a una arquitectura verificable"
+              description="Operamos como estudio tecnológico B2B: reutilizamos una base modular probada, la adaptamos a cada industria y defendemos cada decisión técnica en ROI medible."
             />
 
             <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -532,6 +432,34 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+
+            {/* Compact B2B Venture Studio / Modular Base Loop */}
+            <div className="mt-10 rounded-xl border border-primary/20 bg-primary/[0.04] dark:bg-primary/[0.08] p-5 sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.13em] text-primary">
+                  MODELO DE ESTUDIO B2B · BASE MODULAR REUTILIZABLE
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Alcance, entregables y plazos definidos antes de iniciar
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {studioLoop.map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] font-bold text-primary">{item.step}</span>
+                      <h4 className="font-headline text-sm font-bold text-foreground">{item.title}</h4>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* Connected Master Schedule / Cronograma Bar */}
             <div className="mt-10 flex flex-col gap-6 rounded-xl border border-border bg-card p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
@@ -814,17 +742,32 @@ export default function Home() {
             {/* Soluciones */}
             <div className="flex flex-col gap-2.5">
               <h2 className="font-headline text-sm font-bold text-foreground">Soluciones</h2>
+              <a
+                href="https://puquio-landing.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                PUQUIO · Clínicas Estéticas
+              </a>
+              <a
+                href="https://sillon-vivo-v4.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                Sillón Vivo 2.0 · Odontología
+              </a>
+              <a
+                href="https://ct-037-nodux.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                Nodux Valoriza · Auditoría AEC
+              </a>
               <Link href="#capacidades" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Capacidades &amp; PhyData AI
-              </Link>
-              <Link href="#capacidades" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Nodux Flow &amp; Commercial OS
-              </Link>
-              <Link href="#respaldo" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Respaldo Técnico
-              </Link>
-              <Link href="#metodologia" className="text-xs text-muted-foreground hover:text-primary transition-colors">
-                Metodología FinOps
+                PhyData AI &amp; Nodux Flow
               </Link>
             </div>
 

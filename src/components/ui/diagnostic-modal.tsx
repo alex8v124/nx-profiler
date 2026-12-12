@@ -10,6 +10,7 @@ import {
   Mail,
   MessageCircle,
   MapPin,
+  ShieldAlert,
   X,
 } from 'lucide-react';
 import { companyContact } from '@/lib/data';
@@ -20,11 +21,13 @@ interface DiagnosticTriggerProps {
   className?: string;
 }
 
-const mailtoHref = `mailto:${companyContact.email}?subject=${encodeURIComponent(
-  'Solicitud de Diagnóstico Técnico B2B | Nodux'
-)}&body=${encodeURIComponent(
-  'Hola equipo Nodux,\n\nMe gustaría agendar una sesión de diagnóstico técnico.\n\n• Empresa / Agencia:\n• Reto principal (ERP, datos, automatización, terminal B2B):\n• Disponibilidad horaria:\n'
-)}`;
+const SECTORS = [
+  'Salud estética / Clínicas',
+  'Construcción / Ingeniería AEC',
+  'Retail / Logística B2B',
+  'Agencia / Servicios B2B',
+  'Otro sector',
+];
 
 export function DiagnosticTrigger({
   variant = 'primary',
@@ -32,8 +35,13 @@ export function DiagnosticTrigger({
   className = '',
 }: DiagnosticTriggerProps) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
   const [mounted, setMounted] = useState(false);
+
+  const [name, setName] = useState('');
+  const [sector, setSector] = useState('');
+  const [challenge, setChallenge] = useState('');
 
   useEffect(() => {
     setMounted(true);
@@ -52,35 +60,68 @@ export function DiagnosticTrigger({
     };
   }, [open]);
 
-  const handleCopyEmail = async () => {
-    let success = false;
+  const buildBriefMessage = () => {
+    const parts = [
+      `Hola equipo Nodux${name.trim() ? `, soy ${name.trim()}` : ''}. Me gustaría agendar un diagnóstico técnico.`,
+    ];
+    if (sector) parts.push(`• Sector: ${sector}`);
+    if (challenge.trim()) parts.push(`• Proceso / Reto: ${challenge.trim()}`);
+    return parts.join('\n');
+  };
+
+  const whatsappHref =
+    name.trim() || sector || challenge.trim()
+      ? `https://wa.me/51919620888?text=${encodeURIComponent(buildBriefMessage())}`
+      : companyContact.whatsappUrl;
+
+  const mailtoHref = `mailto:${companyContact.email}?subject=${encodeURIComponent(
+    'Solicitud de Diagnóstico Técnico B2B | Nodux'
+  )}&body=${encodeURIComponent(
+    name.trim() || sector || challenge.trim()
+      ? buildBriefMessage()
+      : 'Hola equipo Nodux,\n\nMe gustaría agendar una sesión de diagnóstico técnico.\n\n• Empresa / Sector:\n• Proceso o cuello de botella principal:\n• Disponibilidad horaria:\n'
+  )}`;
+
+  const copyTextWithFallback = async (text: string, onDone: () => void) => {
+    let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(companyContact.email);
-        success = true;
+        await navigator.clipboard.writeText(text);
+        ok = true;
       }
     } catch {
-      success = false;
+      ok = false;
     }
-
-    if (!success) {
+    if (!ok) {
       try {
-        const textarea = document.createElement('textarea');
-        textarea.value = companyContact.email;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        success = document.execCommand('copy');
-        document.body.removeChild(textarea);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
       } catch {
-        success = false;
+        /* ignore */
       }
     }
+    onDone();
+  };
 
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+  const handleCopyEmail = () => {
+    copyTextWithFallback(companyContact.email, () => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2200);
+    });
+  };
+
+  const handleCopyBrief = () => {
+    copyTextWithFallback(buildBriefMessage(), () => {
+      setCopiedBrief(true);
+      setTimeout(() => setCopiedBrief(false), 2200);
+    });
   };
 
   const buttonClasses: Record<NonNullable<DiagnosticTriggerProps['variant']>, string> = {
@@ -95,7 +136,7 @@ export function DiagnosticTrigger({
 
   const modalContent = open ? (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#071025]/75 p-4 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#071025]/75 p-4 backdrop-blur-sm animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="nodux-diagnostic-title"
@@ -103,7 +144,7 @@ export function DiagnosticTrigger({
         if (e.target === e.currentTarget) setOpen(false);
       }}
     >
-      <div className="relative w-full max-w-lg rounded-xl border border-border bg-card p-6 sm:p-7 text-card-foreground shadow-2xl">
+      <div className="relative my-auto w-full max-w-lg rounded-xl border border-border bg-card p-6 sm:p-7 text-card-foreground shadow-2xl">
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -122,42 +163,103 @@ export function DiagnosticTrigger({
           id="nodux-diagnostic-title"
           className="mt-2 font-headline text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
         >
-          Conversemos sobre tu operación
+          Cuéntanos qué proceso quieres mejorar
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Evaluamos tu arquitectura actual, cuellos de botella operativos y retorno proyectado
-          (AS-IS vs. TO-BE) sin reemplazar tu ERP. Respuesta directa del equipo fundador.
+        <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+          Evaluamos tu operativa AS-IS vs. TO-BE sin reemplazar tu ERP. Completa el contexto rápido
+          (opcional) o escríbenos directo.
         </p>
 
-        <div className="mt-6 space-y-3">
-          <a
-            href={companyContact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-600 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700"
-          >
-            <span className="flex items-center gap-3">
-              <MessageCircle className="h-5 w-5 shrink-0" />
-              <span className="text-left">
-                <span className="block leading-tight">Escribir por WhatsApp Directo</span>
-                <span className="block text-xs font-normal text-emerald-100">
-                  {companyContact.phoneDisplay} · Respuesta ágil
+        {/* Compact Optional Pre-Qualification Brief (No backend PII storage) */}
+        <div className="mt-4 space-y-2.5 rounded-lg border border-border bg-background/70 p-3.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Tu nombre / empresa (opcional)"
+              aria-label="Nombre o empresa"
+              className="h-9 w-full rounded-md border border-border bg-card px-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            />
+            <select
+              value={sector}
+              onChange={(e) => setSector(e.target.value)}
+              aria-label="Sector"
+              className="h-9 w-full rounded-md border border-border bg-card px-2.5 text-xs text-foreground focus:border-primary focus:outline-none"
+            >
+              <option value="">Sector (opcional)</option>
+              {SECTORS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+          <textarea
+            rows={2}
+            maxLength={350}
+            value={challenge}
+            onChange={(e) => setChallenge(e.target.value)}
+            placeholder="Ej. Seguimiento de presupuestos por WhatsApp, auditoría de guías o integración con ERP..."
+            aria-label="Proceso o problema a resolver"
+            className="w-full resize-none rounded-md border border-border bg-card px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+          />
+          <p className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-primary" />
+            <span>
+              Este formulario no almacena datos en servidor. No incluyas historias clínicas ni PII
+              sensible.
+            </span>
+          </p>
+        </div>
+
+        {/* Direct Channels */}
+        <div className="mt-4 space-y-2.5">
+          <div className="flex items-stretch gap-2">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-1 items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700"
+            >
+              <span className="flex items-center gap-2.5">
+                <MessageCircle className="h-5 w-5 shrink-0" />
+                <span className="text-left">
+                  <span className="block leading-tight">Abrir WhatsApp Directo</span>
+                  <span className="block text-[11px] font-normal text-emerald-100">
+                    {companyContact.phoneDisplay} · Con mensaje preparado
+                  </span>
                 </span>
               </span>
-            </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0" />
-          </a>
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyBrief}
+              title="Copiar mensaje preparado"
+              aria-live="polite"
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                copiedBrief
+                  ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                  : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary'
+              }`}
+            >
+              {copiedBrief ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              <span className="hidden sm:inline">{copiedBrief ? 'Copiado' : 'Mensaje'}</span>
+            </button>
+          </div>
 
           <div className="flex items-stretch gap-2">
             <a
               href={mailtoHref}
-              className="flex flex-1 items-center justify-between rounded-lg border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
+              className="flex flex-1 items-center justify-between rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
             >
-              <span className="flex items-center gap-3 min-w-0">
+              <span className="flex items-center gap-2.5 min-w-0">
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
                 <span className="truncate text-left">
-                  <span className="block leading-tight">Enviar correo corporativo</span>
-                  <span className="block truncate text-xs font-normal text-muted-foreground">
+                  <span className="block text-xs leading-tight">Enviar correo corporativo</span>
+                  <span className="block truncate text-[11px] font-normal text-muted-foreground">
                     {companyContact.email}
                   </span>
                 </span>
@@ -170,13 +272,13 @@ export function DiagnosticTrigger({
               onClick={handleCopyEmail}
               title="Copiar correo electrónico"
               aria-live="polite"
-              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3.5 text-xs font-semibold transition-colors ${
-                copied
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                copiedEmail
                   ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                   : 'border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-primary'
               }`}
             >
-              {copied ? (
+              {copiedEmail ? (
                 <>
                   <Check className="h-4 w-4 shrink-0" />
                   <span>Copiado</span>
@@ -194,9 +296,9 @@ export function DiagnosticTrigger({
             href={companyContact.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center justify-between rounded-lg border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
+            className="flex w-full items-center justify-between rounded-lg border border-border bg-background px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary/5"
           >
-            <span className="flex items-center gap-3">
+            <span className="flex items-center gap-2.5">
               <Linkedin className="h-4 w-4 shrink-0 text-primary" />
               <span>Conectar en LinkedIn (@nodux-b2b)</span>
             </span>
@@ -204,7 +306,7 @@ export function DiagnosticTrigger({
           </a>
         </div>
 
-        <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
+        <div className="mt-4 flex items-center gap-2 border-t border-border pt-3.5 text-[11.5px] text-muted-foreground">
           <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
           <span>{companyContact.location}</span>
         </div>

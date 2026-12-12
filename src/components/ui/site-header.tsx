@@ -11,7 +11,7 @@ import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 const navLinks = [
   { label: 'Capacidades', href: '#capacidades' },
   { label: 'Respaldo', href: '#respaldo' },
-  { label: 'Portafolio', href: '#portafolio' },
+  { label: 'Soluciones', href: '#portafolio' },
   { label: 'Metodología', href: '#metodologia' },
   { label: 'Nosotros', href: '#nosotros' },
   { label: 'Equipo', href: '#equipo' },

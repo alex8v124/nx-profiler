@@ -19,7 +19,7 @@ NUESTRAS 4 CAPACIDADES PRINCIPALES:
 4. Backend Robusto & Cloud Serverless (AWS): Microservicios y APIs REST de alta concurrencia en Python (FastAPI), Java (Spring Boot), Node.js, TypeScript, React y PostgreSQL/DynamoDB sobre AWS (Lambda, Bedrock, API Gateway).
 
 RESPALDO TÉCNICO Y LOGROS VERIFICABLES:
-- Podio Nacional (3.er Puesto Nacional) en IAthon AWS & Kiro (Universidad ESAN, Fundación Romero y AWS Entrena Perú, entre +60 equipos y +300 builders presenciales) con KiroRescue sobre Amazon Bedrock.
+- Podio Nacional (3.er Puesto Nacional) en IAthon AWS & Kiro (Universidad ESAN, Fundación Romero y AWS Entrena Perú, entre +60 equipos y +300 builders presenciales) con KiroResQube sobre Amazon Bedrock (Nicolás como Product Lead y Alexander en Backend & Cloud).
 - Finalistas en IEEE IBM Quantum Hackathon (Qiskit Fall Fest): solver híbrido clásico-cuántico (Q-LNS / QAOA) optimizando 4,150 variables logísticas con -27.04% en costos proyectados (ahorro estimado de S/ 28,000 anuales por nodo logístico).
 - Experiencia directa en core transaccional y biometría financiera de grado bancario.
 
@@ -28,8 +28,13 @@ EQUIPO FUNDADOR:
 - Juan Alexander Miranda Quispe (Co-Founder & CTO): Software Engineer @ ZyTrust SA (biometría y core bancario), arquitecto de Nodux Flow y PhyData AI, Java/Spring Boot, AWS Serverless, microservicios y sistemas transaccionales.
 *(Para implementaciones mayores o especializadas, Nodux opera además con su red de partners de ingeniería.)*
 
-PORTAFOLIO — SOLUCIONES QUE IMPACTAN:
-- Plataforma E-Commerce Nodux (Angular, TypeScript, Tailwind CSS, RxJS) — https://nx-e-commerce.vercel.app/
+SOLUCIONES VERTICALES PROPIAS (CON ESTADO REAL):
+- PUQUIO (Activo · Validación comercial): Seguimiento comercial para clínicas estéticas y centros láser en Lima, autodiagnóstico PII-free de 5 KPIs y tablero de oportunidades — https://puquio-landing.vercel.app/
+- Sillón Vivo 2.0 por Nodux (Demo pública · Validación comercial): Diagnóstico financiero de sillones vacíos y recuperación de agenda para clínicas dentales — https://sillon-vivo-v4.vercel.app/
+- Nodux Valoriza (Prototipo funcional · ConstruThon 2026): Auditoría documental multimodal (<5 s) en obra vía WhatsApp/audio/imagen, validación SUNAT (RUC No Habido) y compuerta Poka-Yoke Human-in-the-Loop — https://ct-037-nodux.vercel.app/
+
+PORTAFOLIO — DEMOS INTERACTIVAS:
+- Plataforma E-Commerce B2B Nodux (Angular, TypeScript, Tailwind CSS, RxJS) — https://nx-e-commerce.vercel.app/
 - Nodux Educa - EdTech LMS (Next.js, React, TypeScript, Tailwind CSS) — https://nx-educa.vercel.app/
 - Portal Automotriz NX-7 PHEV (JavaScript, HTML5, CSS3) — https://nx-aut.vercel.app/
 - Web Corporativa Institucional (Angular, SCSS, TypeScript) — https://nx-web-corp.vercel.app/
@@ -157,17 +162,26 @@ function getKnowledgeBaseResponse(query: string): string {
   if (
     q.includes('proyecto') ||
     q.includes('portafolio') ||
+    q.includes('puquio') ||
+    q.includes('sillon') ||
+    q.includes('valoriza') ||
+    q.includes('clinica') ||
+    q.includes('obra') ||
+    q.includes('construccion') ||
     q.includes('cliente') ||
     q.includes('caso') ||
     q.includes('demo')
   ) {
     return (
-      '**Soluciones que impactan — Portafolio de Nodux:**\n\n' +
-      '1. **Plataforma E-Commerce Nodux** — https://nx-e-commerce.vercel.app/\n' +
-      '2. **Nodux Educa (EdTech LMS)** — https://nx-educa.vercel.app/\n' +
-      '3. **Portal Automotriz NX-7 PHEV** — https://nx-aut.vercel.app/\n' +
-      '4. **Web Corporativa Institucional B2B** — https://nx-web-corp.vercel.app/\n\n' +
-      'Puedes revisar el stack y el impacto resuelto de cada caso en la sección **Portafolio**.' +
+      '**Soluciones Verticales Propias & Portafolio de Nodux:**\n\n' +
+      '• **PUQUIO** *(Activo · Clínicas Estéticas)*: Seguimiento comercial, autodiagnóstico PII-free y tablero de oportunidades — https://puquio-landing.vercel.app/\n' +
+      '• **Sillón Vivo 2.0** *(Demo pública · Clínicas Dentales)*: Diagnóstico financiero de sillones vacíos y Lista de Espera Relámpago — https://sillon-vivo-v4.vercel.app/\n' +
+      '• **Nodux Valoriza** *(Prototipo ConstruThon 2026 · AEC)*: Auditoría documental multimodal con validación SUNAT y compuerta Poka-Yoke — https://ct-037-nodux.vercel.app/\n\n' +
+      '**Demos Interactivas Web:**\n' +
+      '1. Plataforma E-Commerce B2B Nodux — https://nx-e-commerce.vercel.app/\n' +
+      '2. Nodux Educa (EdTech LMS) — https://nx-educa.vercel.app/\n' +
+      '3. Portal Automotriz NX-7 PHEV — https://nx-aut.vercel.app/\n' +
+      '4. Web Corporativa Institucional — https://nx-web-corp.vercel.app/' +
       CONTACT_FOOTER
     );
   }

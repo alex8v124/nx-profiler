@@ -1,6 +1,9 @@
 export interface Project {
   id: number;
   title: string;
+  category: 'solucion' | 'demo';
+  statusLabel: string;
+  statusTone: 'live' | 'prototype' | 'demo';
   sector: string;
   windowLabel: string;
   client: string;
@@ -8,6 +11,7 @@ export interface Project {
   imageUrl: string;
   imageHint: string;
   technologies: string[];
+  architectureHighlights?: string[];
   problemSolved: string;
   liveUrl?: string;
 }
@@ -53,6 +57,7 @@ export interface MethodologyStep {
 
 export const companyContact = {
   brand: 'Nodux',
+  siteUrl: 'https://nx-profiler-nine.vercel.app',
   tagline: 'Arquitectura modular, software transaccional y despliegue ágil para operaciones B2B que escalan.',
   email: 'contacto.nodux@gmail.com',
   phoneDisplay: '+51 919 620 888',
@@ -67,118 +72,118 @@ export const companyContact = {
 export const heroPillars = [
   {
     icon: 'zap' as const,
-    title: 'Despliegue en 72h',
-    subtitle: 'Acoplado sobre tu ERP actual, sin migraciones disruptivas',
+    title: 'Acoplamiento en 72h',
+    subtitle: 'Integración vía APIs/Webhooks sobre tu ERP, sin migraciones disruptivas',
   },
   {
     icon: 'shield' as const,
     title: 'Grado Bancario & FinOps',
-    subtitle: 'Ingeniería transaccional auditable y orientada a ROI',
+    subtitle: 'Idempotencia transaccional, sanitización PII y arquitectura orientada a ROI',
   },
   {
     icon: 'award' as const,
     title: 'Podio Nacional AWS & Kiro',
-    subtitle: '3.er Puesto Nacional entre +60 equipos (ESAN)',
+    subtitle: '3.er Puesto Nacional entre +60 equipos con KiroResQube (ESAN)',
   },
   {
     icon: 'cpu' as const,
     title: 'Finalistas IEEE IBM Quantum',
-    subtitle: '-27.04% en costos logísticos sobre 4,150 variables',
+    subtitle: 'Solver Q-LNS / QAOA: -27.04% en costos sobre 4,150 variables',
   },
   {
     icon: 'terminal' as const,
     title: 'Nodux Flow · PWA <150 KB',
-    subtitle: 'Cotizaciones desde WhatsApp en <10s y RUC/SUNAT <300ms',
+    subtitle: 'Cotización auditada desde WhatsApp en <10s y RUC/SUNAT <300ms',
   },
   {
     icon: 'database' as const,
-    title: 'PhyData AI · OCR + LLMs',
-    subtitle: 'Pipelines ETL con sanitización PII y BI en tiempo real',
+    title: 'PhyData AI · IDP & Poka-Yoke',
+    subtitle: 'Extracción OCR + LLMs deterministas con Human-in-the-Loop y BI en vivo',
   },
 ];
 
 export const capabilities: Capability[] = [
   {
     code: '01',
-    badge: 'PhyData AI',
+    badge: 'PhyData AI · IDP & ETL',
     icon: 'database',
     title: 'Ingeniería de Datos, IDP & Dashboards Operativos',
     description:
-      'Pipelines ETL automatizados, extracción estructurada de documentos y texto no estructurado (OCR + LLMs deterministas con sanitización PII) y tableros ejecutivos en tiempo real.',
+      'Pipelines ETL automatizados, procesamiento inteligente de documentos (IDP con OCR + LLMs deterministas, sanitización PII y compuertas Poka-Yoke) y tableros ejecutivos en tiempo real.',
     highlights: [
-      'Ingesta limpia y estandarización de datos maestros (SQL / ETL)',
-      'Extracción inteligente de comprobantes, guías y documentos con sanitización PII',
-      'Tableros gerenciales en vivo en Power BI, Looker y dashboards web a medida',
+      'Ingesta idempotente, modelado dimensional relacional (SQL) y data quality',
+      'Extracción estructurada de guías, comprobantes y audios con umbral Human-in-the-Loop',
+      'Observabilidad gerencial en Power BI, Looker y dashboards web de baja latencia',
     ],
-    tags: ['ETL Automatizado', 'OCR + LLMs', 'Sanitización PII', 'Power BI / Looker'],
+    tags: ['ETL / SQL', 'IDP · OCR + LLMs', 'Sanitización PII', 'Poka-Yoke Gate', 'Power BI'],
   },
   {
     code: '02',
-    badge: 'Orquestación IA & APIs',
+    badge: 'Orquestación Event-Driven',
     icon: 'workflow',
     title: 'Integración de CRMs, APIs & Automatización con IA',
     description:
-      'Orquestación de webhooks y flujos punta a punta conectando tus canales comerciales, pasarelas de pago, ERPs y agentes de IA para eliminar fricción y tareas manuales.',
+      'Arquitectura orientada a eventos y orquestación de webhooks punta a punta conectando canales comerciales, pasarelas de pago, ERPs y agentes LLM con trazabilidad completa.',
     highlights: [
-      'Conexión directa entre GoHighLevel, HubSpot, Kommo, Stripe y tu ERP',
-      'Automatización comercial sobre WhatsApp Cloud API con trazabilidad',
-      'Agentes y pipelines con Claude, Gemini, OpenAI, Amazon Bedrock, n8n y Make',
+      'Sincronización bidireccional entre GoHighLevel, HubSpot, Kommo, Stripe y tu ERP',
+      'Flujos comerciales auditables sobre WhatsApp Cloud API con control de SLA',
+      'Orquestación con Amazon Bedrock, Claude, Gemini, OpenAI, n8n y Make',
     ],
-    tags: ['WhatsApp Cloud API', 'HubSpot / GHL / Kommo', 'Stripe', 'Bedrock / n8n / Make'],
+    tags: ['Webhooks / REST', 'WhatsApp Cloud API', 'HubSpot / GHL', 'Amazon Bedrock', 'n8n / Make'],
   },
   {
     code: '03',
     badge: 'Nodux Flow & Commercial OS',
     icon: 'terminal',
-    title: 'Terminales Transaccionales B2B',
+    title: 'Terminales Transaccionales B2B & Webs de Conversión',
     description:
-      'Aplicaciones PWA ultraligeras (<150 KB, Offline-First) acopladas en 72 horas sobre tu sistema actual para acelerar el ciclo comercial sin perder control de margen ni crédito.',
+      'Aplicaciones PWA ultraligeras (<150 KB, Offline-First) y plataformas de captación B2B acopladas en 72h sobre tu operativa para acelerar cierres y proteger el margen piso.',
     highlights: [
-      'Convierte pedidos de WhatsApp en cotizaciones auditadas en menos de 10 segundos',
-      'Validación RUC/SUNAT en vivo (<300 ms) integrada en el flujo de venta',
-      'Protección automática de margen piso y control estricto de líneas de crédito',
+      'Pedidos de WhatsApp convertidos en cotizaciones auditadas en <10 segundos',
+      'Validación RUC/SUNAT en vivo (<300 ms), control de crédito y reglas de margen',
+      'Sistemas verticales de seguimiento comercial y landings B2B optimizadas para SEO/CWV',
     ],
-    tags: ['PWA <150 KB', 'Offline-First', 'RUC/SUNAT <300ms', 'Control de Margen'],
+    tags: ['PWA <150 KB', 'Offline-First', 'RUC/SUNAT <300ms', 'Core Web Vitals', 'Margen Piso'],
   },
   {
     code: '04',
     badge: 'Cloud Serverless AWS',
     icon: 'cloud',
-    title: 'Backend Robusto & Arquitectura Cloud (AWS)',
+    title: 'Backend Robusto, Microservicios & FinOps (AWS)',
     description:
-      'Microservicios y APIs REST de alta concurrencia diseñados con estándares de grado bancario y eficiencia FinOps: escalas bajo demanda sin sobrecostos en servidores ociosos.',
+      'APIs REST de alta concurrencia y microservicios serverless diseñados con rigor de core bancario: escalado elástico pago-por-uso, observabilidad y cero sobrecosto por infraestructura ociosa.',
     highlights: [
-      'APIs de alta concurrencia en Python (FastAPI), Java (Spring Boot) y Node.js',
-      'Arquitecturas orientadas a eventos sobre AWS Lambda, API Gateway y Bedrock',
-      'Interfaces corporativas en React / TypeScript sobre PostgreSQL y DynamoDB',
+      'Microservicios en Python (FastAPI), Java (Spring Boot) y Node.js / TypeScript',
+      'Despliegue elástico sobre AWS Lambda, API Gateway, DynamoDB, PostgreSQL y Bedrock',
+      'Validación estricta de esquemas (OpenAPI/JSON Schema), seguridad y trazabilidad',
     ],
-    tags: ['AWS Lambda & Bedrock', 'FastAPI / Spring Boot', 'Node.js / React', 'PostgreSQL / DynamoDB'],
+    tags: ['AWS Lambda & Gateway', 'FastAPI / Spring Boot', 'PostgreSQL / DynamoDB', 'FinOps'],
   },
 ];
 
 export const credentials: Credential[] = [
   {
     metric: '3.er Puesto',
-    label: 'PODIO NACIONAL',
-    title: 'IAthon AWS & Kiro — Universidad ESAN',
+    label: 'PODIO NACIONAL · KIRO RESQUBE',
+    title: 'KiroResQube — IAthon AWS & ESAN',
     detail:
-      'Entre +60 equipos y +300 builders presenciales (Fundación Romero y AWS Entrena Perú) con KiroRescue sobre Amazon Bedrock para priorización y despacho trazable de emergencias.',
+      '3.er Puesto Nacional entre +60 equipos y +300 builders presenciales (AWS Entrena Perú / Fundación Romero / ESAN). Plataforma de trazabilidad de ayuda humanitaria sobre Amazon Bedrock (Product Lead + Backend & Cloud).',
     source: 'AWS Entrena Perú · ESAN',
   },
   {
     metric: '-27.04%',
-    label: 'OPTIMIZACIÓN LOGÍSTICA',
+    label: 'OPTIMIZACIÓN COMBINATORIA',
     title: 'Finalistas — IEEE IBM Quantum Hackathon',
     detail:
-      'Solver híbrido clásico-cuántico (Q-LNS / QAOA en Qiskit) sobre 4,150 variables logísticas con ahorro proyectado de S/ 28,000 anuales por nodo logístico.',
+      'Solver híbrido clásico-cuántico (Q-LNS / QAOA en Qiskit Aer) sobre 4,150 variables logísticas (qap10.mps) logrando +2.94% de gap al óptimo global y S/ 28,000 anuales de ahorro proyectado por nodo.',
     source: 'IBM Quantum · Qiskit Fall Fest',
   },
   {
     metric: '<72h',
-    label: 'GRADO BANCARIO & FINOPS',
-    title: 'Core Transaccional & Despliegue Ágil B2B',
+    label: 'CORE BANCARIO & FINOPS',
+    title: 'Ingeniería Transaccional & Despliegue Modular',
     detail:
-      'Experiencia directa en core transaccional y biometría financiera aplicada a sistemas auditables llave en mano para empresas B2B y agencias en LATAM y EE.UU.',
+      'Experiencia directa en biometría, identidad y core transaccional bancario aplicada a arquitecturas desacopladas llave en mano para empresas B2B y agencias en LATAM y EE.UU.',
     source: 'LATAM & EE.UU. · Remoto',
   },
 ];
@@ -187,9 +192,9 @@ export const methodologySteps: MethodologyStep[] = [
   {
     code: '01',
     phase: 'FASE 01',
-    title: 'Contexto Físico y Auditoría',
+    title: 'Auditoría AS-IS & Contexto Físico',
     description:
-      'Auditamos la escena operativa real antes de escribir código: canales existentes, cuellos de botella, mermas y fugas de margen.',
+      'Mapeamos la escena operativa real antes de escribir código: fricción en canales (WhatsApp/ERP), fugas de margen, tiempos muertos y métricas base.',
     timeframe: 'Días 1–3',
   },
   {
@@ -197,24 +202,42 @@ export const methodologySteps: MethodologyStep[] = [
     phase: 'FASE 02',
     title: 'Arquitectura Modular sobre tu ERP',
     description:
-      'Diseñamos bloques desacoplados (Cloud Serverless, APIs, webhooks y datos maestros) que se acoplan sin reemplazar tu sistema actual.',
+      'Definimos contratos API, esquemas de datos y bloques serverless desacoplados que conviven con tu ERP o software actual sin frenar la operación.',
     timeframe: 'Semana 1',
   },
   {
     code: '03',
     phase: 'FASE 03',
-    title: 'Despliegue Vivo en Producción',
+    title: 'Despliegue Vivo & Validación',
     description:
-      'Cortamos el 80% de adorno y liberamos flujos auditables en días, no en meses: entrada real, acción real y resultado observable en <10s.',
+      'Cortamos el 80% de sobreingeniería y liberamos flujos auditables en días: entrada real, compuertas de validación y trazabilidad observable en <10 s.',
     timeframe: '72h – 2 sem',
   },
   {
     code: '04',
     phase: 'FASE 04',
-    title: 'ROI Medible & Control FinOps',
+    title: 'Observabilidad, ROI & FinOps',
     description:
-      'Medimos impacto AS-IS vs. TO-BE en margen protegido, horas ahorradas y visibilidad ejecutiva en tiempo real para escalar con control.',
+      'Medimos el delta AS-IS vs. TO-BE en margen protegido, SLA comercial y horas ahorradas para escalar por módulos con retorno verificable.',
     timeframe: 'Continuo',
+  },
+];
+
+export const studioLoop = [
+  {
+    step: '01',
+    title: 'Core Modular Reutilizable',
+    desc: 'Componentes probados de ingesta, validación SUNAT, trazabilidad y mensajería que aceleran cada despliegue.',
+  },
+  {
+    step: '02',
+    title: 'Adaptación Vertical por Industria',
+    desc: 'Aterrizamos la base técnica a reglas reales de cada sector: salud estética, odontología, construcción o distribución.',
+  },
+  {
+    step: '03',
+    title: 'Validación Medible en Campo',
+    desc: 'Publicamos demos y pilotos trazables para validar adopción y retorno financiero antes de escalar el alcance.',
   },
 ];
 
@@ -225,7 +248,7 @@ export const techEcosystem = [
   'Python · FastAPI',
   'Java · Spring Boot',
   'Node.js · TypeScript',
-  'React · Next.js',
+  'React · Next.js · Vite',
   'PostgreSQL · DynamoDB',
   'Power BI · Looker',
   'WhatsApp Cloud API',
@@ -256,75 +279,159 @@ export const companyValues = [
   },
   {
     icon: 'users' as const,
-    title: 'Brazo técnico aliado',
-    desc: 'Trabajamos hombro a hombro con gerencias B2B y agencias en LATAM y EE.UU.',
+    title: 'Estudio B2B & brazo técnico',
+    desc: 'Construimos soluciones verticales propias y operamos como equipo de ingeniería para empresas y agencias.',
   },
   {
     icon: 'handshake' as const,
-    title: 'Ética y transparencia',
-    desc: 'Entregables verificables, datos confiables y compromisos claros desde el primer día.',
+    title: 'Transparencia verificable',
+    desc: 'Distinguimos siempre entre producto activo, prototipo funcional y demo técnica, con alcances claros.',
   },
 ];
 
 export const projects: Project[] = [
+  // ───────────── SOLUCIONES VERTICALES PROPIAS (ACTIVOS Y PROTOTIPOS) ─────────────
+  {
+    id: 5,
+    title: 'PUQUIO — Seguimiento Comercial Clínico',
+    category: 'solucion',
+    statusLabel: 'Activo · Validación comercial',
+    statusTone: 'live',
+    sector: 'Salud Estética & Centros Láser',
+    windowLabel: 'PUQUIO // COMMERCIAL OPS',
+    client: 'Soluciones Verticales Nodux · Lima',
+    description:
+      'Sistema de seguimiento comercial para clínicas estéticas y centros láser que organiza evaluaciones, presupuestos y responsables sin reemplazar el software clínico existente. Incluye autodiagnóstico interactivo de 5 KPIs y tablero filtrable de oportunidades.',
+    imageUrl: '/images/portfolio/puquio.png',
+    imageHint: 'Funnel Ops & Clínicas Estéticas',
+    technologies: ['Vite', 'TypeScript', 'Funnel Ops', 'PII-Free Architecture', 'WhatsApp Deep-Link'],
+    architectureHighlights: [
+      'Autodiagnóstico client-side (5 preguntas) con cálculo de estado en memoria sin persistir datos sensibles (PII-free)',
+      'Tablero interactivo de pipeline con filtros por estado (Requiere atención, Pendiente, En curso, Cerrado) y próxima acción obligatoria',
+      'Despliegue modular en 30 días acoplado sobre la recepción actual con canales directos vía WhatsApp y correo',
+    ],
+    problemSolved:
+      'Elimina la fuga silenciosa entre evaluación clínica y presupuesto entregado, asignando responsable, fecha límite y trazabilidad real hasta tratamiento iniciado.',
+    liveUrl: 'https://puquio-landing.vercel.app/',
+  },
+  {
+    id: 6,
+    title: 'Sillón Vivo 2.0 por Nodux',
+    category: 'solucion',
+    statusLabel: 'Demo pública · Validación comercial',
+    statusTone: 'live',
+    sector: 'Clínicas Dentales & Salud Privada',
+    windowLabel: 'NODUX // SILLÓN VIVO 2.0',
+    client: 'Soluciones Verticales Nodux · Perú',
+    description:
+      'Plataforma de diagnóstico financiero y recuperación de agenda para clínicas odontológicas. Cuantifica pérdidas mensuales por sillones vacíos y presupuestos enfriados, simula tiempos de respuesta en recepción y demuestra la Lista de Espera Relámpago.',
+    imageUrl: '/images/portfolio/sillon-vivo.png',
+    imageHint: 'Diagnóstico Financiero & Agenda Clínica',
+    technologies: ['React', 'Modelado Financiero ROI', 'SLA Monitoring', 'WhatsApp Automation'],
+    architectureHighlights: [
+      'Calculadora paramétrica de lucro cesante por turnos vacíos y tasa de seguimiento de tratamientos de alto valor',
+      'Simulador comparativo en tiempo real de respuesta en recepción y flujo automatizado de Lista de Espera Relámpago',
+      'Implementación desacoplada en 3 semanas sobre el software odontológico actual sin migración de historias clínicas',
+    ],
+    problemSolved:
+      'Visibiliza en soles cuánto pierde una clínica cada tarde por cancelaciones y seguimiento tardío, activando recuperación inmediata de espacios libres en agenda.',
+    liveUrl: 'https://sillon-vivo-v4.vercel.app/',
+  },
+  {
+    id: 7,
+    title: 'Nodux Valoriza — Auditoría de Obra',
+    category: 'solucion',
+    statusLabel: 'Prototipo funcional · ConstruThon 2026',
+    statusTone: 'prototype',
+    sector: 'Construcción & Ingeniería AEC',
+    windowLabel: 'NODUX // VALORIZA · API v1',
+    client: 'ConstruThon 2026 · AECODE',
+    description:
+      'Motor de auditoría documental multimodal (<5 s) que convierte reportes de obra por WhatsApp, notas de voz y guías de remisión en valorizaciones auditables. Detecta proveedores RUC No Habido, sobrecostos en S/ y activa compuerta Poka-Yoke antes de la aprobación humana.',
+    imageUrl: '/images/portfolio/nodux-valoriza.png',
+    imageHint: 'IDP Multimodal & Poka-Yoke Gate',
+    technologies: ['Next.js', 'REST API v1', 'IDP Multimodal', 'Poka-Yoke Gate', 'Validación SUNAT'],
+    architectureHighlights: [
+      'Pipeline multimodal (imagen, audio y texto libre) ejecutado contra POST /api/v1/audit con 3 bancos de prueba Zero-Login',
+      'Validación determinista contra padrón SUNAT (RUC No Habido) y detección automática de sobrecostos presupuestales (+21.14%)',
+      'Compuerta Poka-Yoke con umbral de confianza (<0.85) que bloquea evidencias borrosas y escala a revisión humana (Human-in-the-Loop)',
+    ],
+    problemSolved:
+      'Ataca la informalidad y sobrecostos en obra transformando evidencias dispersas de WhatsApp en decisiones operativas trazables y auditables en segundos.',
+    liveUrl: 'https://ct-037-nodux.vercel.app/',
+  },
+
+  // ───────────── DEMOS INTERACTIVAS & PORTAFOLIO WEB ─────────────
   {
     id: 1,
-    title: 'Plataforma E-Commerce Nodux',
-    sector: 'Retail / E-Commerce B2B',
+    title: 'Plataforma E-Commerce B2B Nodux',
+    category: 'demo',
+    statusLabel: 'Demo interactiva',
+    statusTone: 'demo',
+    sector: 'Retail / Logística B2B',
     windowLabel: 'NODUX // STORE',
-    client: 'Proyecto Interno / Demo',
+    client: 'Demo Interna · Nodux',
     description:
-      'Solución integral de comercio electrónico diseñada para alto rendimiento y escalabilidad. Incluye gestión de inventarios, carrito de compras optimizado y pasarela de pagos con arquitectura moderna.',
+      'Tienda y catálogo digital B2B de alto rendimiento para equipamiento logístico y comercial. Incluye sincronización de catálogo, carrito reactivo optimizado y canales de asesoría directa con arquitectura frontend modular.',
     imageUrl: '/images/portfolio/nx-e-commerce.png',
-    imageHint: 'E-Commerce & Inventario',
+    imageHint: 'E-Commerce & Catálogo B2B',
     technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'RxJS'],
     problemSolved:
-      'Digitalización del canal de ventas con experiencia fluida y sincronización centralizada entre catálogo comercial e inventario en tiempo real.',
+      'Digitalización del canal comercial B2B con experiencia fluida, búsqueda rápida y gestión centralizada de catálogo y pedidos.',
     liveUrl: 'https://nx-e-commerce.vercel.app/',
   },
   {
     id: 2,
     title: 'Nodux Educa — EdTech LMS',
+    category: 'demo',
+    statusLabel: 'Demo interactiva',
+    statusTone: 'demo',
     sector: 'Educación / EdTech',
     windowLabel: 'NODUX // EDUCA',
-    client: 'Sector Educativo',
+    client: 'Demo Interna · Sector Educativo',
     description:
-      'Plataforma educativa interactiva (LMS) orientada a la gestión de cursos, alumnos y material didáctico. Interfaz veloz, intuitiva y optimizada para SEO y rendimiento en la nube.',
+      'Plataforma educativa interactiva (LMS) orientada a la gestión de cursos, alumnos y rutas formativas. Interfaz veloz con renderizado moderno optimizado para Core Web Vitals y SEO.',
     imageUrl: '/images/portfolio/nx-educa.png',
-    imageHint: 'LMS & Analítica',
+    imageHint: 'LMS & Analítica Académica',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     problemSolved:
-      'Centralización de rutas formativas y recursos académicos en un entorno virtual ligero y accesible, eliminando reportes manuales de seguimiento.',
+      'Centralización de contenidos y seguimiento académico en un entorno virtual ligero, eliminando reportes manuales de avance.',
     liveUrl: 'https://nx-educa.vercel.app/',
   },
   {
     id: 3,
     title: 'Portal Automotriz NX-7 PHEV',
+    category: 'demo',
+    statusLabel: 'Demo interactiva',
+    statusTone: 'demo',
     sector: 'Industria Automotriz',
     windowLabel: 'NX // MOTORS',
-    client: 'Sector Automotriz / NODUX Auto',
+    client: 'Demo Interna · NODUX Auto',
     description:
-      'Experiencia digital inmersiva de alto impacto para la SUV híbrida enchufable NODUX NX-7 PHEV. Incluye visualizador de acabados, ficha técnica interactiva y cotizador dinámico multicanal.',
+      'Experiencia digital inmersiva de alto impacto para la SUV híbrida enchufable NX-7 PHEV. Incluye visualizador interactivo de acabados, ficha técnica estructurada y cotizador dinámico multicanal.',
     imageUrl: '/images/portfolio/nx-aut.png',
-    imageHint: 'Showcase Automotriz',
-    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Responsive Design'],
+    imageHint: 'Showcase & Cotizador Automotriz',
+    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Responsive UI'],
     problemSolved:
-      'Presentación comercial de alta conversión y captación digital de leads cualificados con cotización directa e integración multicanal.',
+      'Presentación comercial de alta conversión y captación digital de leads cualificados con cotización directa multicanal.',
     liveUrl: 'https://nx-aut.vercel.app/',
   },
   {
     id: 4,
     title: 'Web Corporativa Institucional',
+    category: 'demo',
+    statusLabel: 'Demo interactiva',
+    statusTone: 'demo',
     sector: 'Servicios Corporativos B2B',
     windowLabel: 'NODUX // CORPORATE',
-    client: 'Empresas B2B',
+    client: 'Demo Interna · Empresas B2B',
     description:
-      'Sitio web corporativo de autoridad, enfocado en conversión ejecutiva y presentación clara de capacidades empresariales. Arquitectura robusta, carga veloz y diseño 100% responsivo.',
+      'Sitio web corporativo orientado a conversión ejecutiva y presentación clara de áreas de servicio. Estructura semántica SEO, carga rápida y arquitectura responsiva.',
     imageUrl: '/images/portfolio/nx-web-corp.png',
     imageHint: 'Portal Corporativo B2B',
-    technologies: ['Angular', 'SCSS', 'TypeScript', 'Responsive Design'],
+    technologies: ['Angular', 'SCSS', 'TypeScript', 'SEO Semántico'],
     problemSolved:
-      'Posicionamiento digital institucional que comunica propuestas de valor complejas con claridad ejecutiva y canales directos de calificación de leads.',
+      'Posicionamiento digital institucional que comunica propuestas de valor complejas con claridad y canales directos de calificación de leads.',
     liveUrl: 'https://nx-web-corp.vercel.app/',
   },
 ];
@@ -334,14 +441,14 @@ export const teamMembers: TeamMember[] = [
     id: 1,
     name: 'Nicolas Johny López Olivas',
     shortRole: 'Founder & CEO',
-    role: 'Soluciones de IA, Software Operativo a Medida & Viabilidad B2B',
-    bio: 'Combina ingeniería de procesos, análisis financiero (ROI/TCO) y discovery comercial B2B para diseñar e implementar soluciones operativas y talleres prácticos de IA que los equipos adoptan desde el primer día.',
+    role: 'Estrategia de Producto, Soluciones de IA, Procesos & Viabilidad B2B',
+    bio: 'Combina ingeniería de procesos, análisis financiero (ROI/TCO) y discovery comercial B2B para diseñar y validar soluciones operativas y talleres prácticos de IA que los equipos adoptan desde el primer día.',
     highlights: [
       'Ingeniería Industrial (UTP, Tercio Superior) · Programa Business Impact — Harvard Business Publishing',
-      'Tallerista de validación MVP (Scale UTP / ProInnóvate) y ponente CONEII 2027',
+      'Product Lead en KiroResQube (3.er Puesto Nacional AWS) · Tallerista MVP Scale UTP / ProInnóvate y ponente CONEII 2027',
     ],
     imageUrl: '/images/team/nicolas-linkedin.png',
-    specializations: ['Estrategia B2B', 'Procesos & ROI/TCO', 'IA Aplicada', 'Discovery Operativo'],
+    specializations: ['Estrategia B2B', 'Procesos & ROI/TCO', 'IA Aplicada', 'Product Discovery'],
     linkedinUrl: 'https://www.linkedin.com/in/nicolas-johny-l%C3%B3pez-olivas-182a71304/',
   },
   {
@@ -349,10 +456,10 @@ export const teamMembers: TeamMember[] = [
     name: 'Juan Alexander Miranda Quispe',
     shortRole: 'Co-Founder & CTO',
     role: 'Arquitectura Full-Stack, Cloud AWS, Sistemas Transaccionales & Biometría',
-    bio: 'Dirige la arquitectura técnica y gobernanza de software en Nodux. Diseñó Nodux Flow (PWA transaccional), el backend de PhyData AI y microservicios serverless en AWS, con experiencia directa en biometría y core bancario.',
+    bio: 'Dirige la arquitectura tecnológica y gobernanza de software en Nodux. Diseñó Nodux Flow (PWA transaccional), el backend de PhyData AI y microservicios serverless en AWS, con experiencia directa en biometría y core bancario.',
     highlights: [
-      'Software Engineer @ ZyTrust SA — Módulos de identidad, biometría y autenticación bancaria',
-      'Arquitecto de Nodux Flow, PhyData AI y microservicios en Java/Spring Boot & AWS Serverless',
+      'Software Engineer @ ZyTrust SA — Módulos de identidad, biometría y autenticación segura para el sector bancario',
+      'Backend & Cloud en KiroResQube (AWS Bedrock) · Arquitecto en Java/Spring Boot, FastAPI, SQL y AWS Serverless',
     ],
     imageUrl: '/images/team/juan-linkedin.png',
     specializations: ['AWS & Microservicios', 'Java / Spring Boot', 'Sistemas Transaccionales', 'SQL & APIs'],
