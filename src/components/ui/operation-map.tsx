@@ -146,10 +146,10 @@ function BlueprintBackdrop() {
 export default function OperationMap() {
   return (
     <div
-      className="nodux-materialize relative min-w-0 overflow-hidden rounded-xl border border-[#4a74d6]/70 text-[#f4f8ff] shadow-[0_24px_56px_-22px_rgba(15,43,106,0.58),0_2px_10px_rgba(7,28,84,0.2)]"
+      className="nodux-materialize relative min-w-0 overflow-hidden rounded-xl border border-[#4a74d6]/70 backdrop-blur-md text-[#f4f8ff] shadow-[0_24px_56px_-22px_rgba(15,43,106,0.58),0_2px_10px_rgba(7,28,84,0.2)]"
       style={{
         background:
-          'radial-gradient(ellipse at 64% 12%, #295cca 0%, #14357e 52%, #0b204e 96%)',
+          'radial-gradient(ellipse at 64% 12%, rgba(41,92,202,0.78) 0%, rgba(20,53,126,0.8) 52%, rgba(11,32,78,0.86) 96%)',
       }}
       aria-label="Los tres pilares operativos de Nodux"
     >

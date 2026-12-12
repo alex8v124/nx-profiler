@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {
+  ArrowDown,
   ArrowRight,
   Award,
   Cloud,
@@ -26,6 +27,8 @@ import SiteHeader from '@/components/ui/site-header';
 import SiteFooter from '@/components/ui/site-footer';
 import SectionHeading from '@/components/ui/section-heading';
 import OperationMap from '@/components/ui/operation-map';
+import HeroBackdrop from '@/components/ui/hero-backdrop';
+import LiveStatus from '@/components/ui/live-status';
 import PortfolioShowcase from '@/components/ui/portfolio-showcase';
 import { DiagnosticTrigger } from '@/components/ui/diagnostic-modal';
 import ScrollAnimations from '@/components/ui/scroll-animations';
@@ -55,68 +58,72 @@ export default function Home() {
       <SiteHeader />
 
       <main id="inicio" className="flex-grow">
-        {/* ──────────────────────── HERO ARQUITECTÓNICO ──────────────────────── */}
-        <section className="nodux-hero-grid relative overflow-hidden">
-          {/* Subtle Ambient Living Blueprint Glow */}
-          <div
-            className="nodux-ambient-orb pointer-events-none absolute -top-24 left-[12%] h-[340px] w-[420px] rounded-full bg-primary/[0.08] blur-3xl dark:bg-primary/[0.16]"
-            aria-hidden="true"
-          />
-          <div
-            className="nodux-ambient-orb pointer-events-none absolute -bottom-24 right-[8%] h-[300px] w-[380px] rounded-full bg-accent/[0.08] blur-3xl dark:bg-accent/[0.14]"
-            style={{ animationDelay: '-4.5s' }}
-            aria-hidden="true"
-          />
+        {/* ──────────────────────── HERO INMERSIVO ──────────────────────── */}
+        <section className="dark relative isolate overflow-hidden bg-[#050a14] text-foreground">
+          <HeroBackdrop />
 
-          <div className="mx-auto grid w-full max-w-[1260px] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 lg:min-h-[630px] lg:grid-cols-[1fr_1fr] lg:gap-12 lg:py-16">
-            {/* Hero Copy — Clear Business Value + SEO-Ready H1 */}
-            <div className="relative z-10">
-              <div
-                className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl bg-background/85 blur-xl"
-                aria-hidden="true"
-              />
+          <div className="relative mx-auto flex w-full max-w-[1260px] flex-col px-5 sm:px-8 lg:min-h-[min(calc(100svh-72px),860px)]">
+            {/* Estado en vivo */}
+            <div className="nodux-hero-enter nodux-delay-1 hidden justify-end pt-6 lg:flex">
+              <LiveStatus />
+            </div>
 
-              <div className="nodux-hero-enter nodux-delay-1 mb-6 flex items-center gap-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                <span>ESTUDIO TECNOLÓGICO B2B</span>
-                <span className="h-[1px] w-7 bg-primary" />
-                <span>LIMA, PERÚ · LATAM</span>
+            <div className="grid flex-1 grid-cols-1 items-center gap-10 py-14 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-10">
+              {/* Mensaje principal */}
+              <div>
+                <div className="nodux-hero-enter nodux-delay-1 mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#9fb4d8]">
+                  <span>ESTUDIO TECNOLÓGICO B2B</span>
+                  <span className="h-[1px] w-7 bg-primary" />
+                  <span>LIMA, PERÚ · LATAM</span>
+                </div>
+
+                <h1 className="nodux-hero-enter nodux-delay-2 font-headline text-[42px] sm:text-[58px] lg:text-[70px] font-bold leading-[1.0] tracking-[-0.05em] text-white">
+                  Soluciones digitales para{' '}
+                  <span className="block bg-gradient-to-r from-[#7fb2ff] via-[#9fd8ff] to-[#ffc58a] bg-[length:200%_auto] bg-clip-text text-transparent animate-text-gradient">
+                    ordenar y escalar tu operación.
+                  </span>
+                </h1>
+
+                <p className="nodux-hero-enter nodux-delay-4 mt-6 max-w-[540px] text-[16px] sm:text-[18px] leading-[1.65] text-[#c3d0e6]">
+                  Diseñamos herramientas digitales a medida para mejorar el seguimiento comercial,
+                  ordenar tus datos y automatizar procesos diarios —{' '}
+                  <strong className="font-semibold text-white">
+                    aprovechando los sistemas que tu empresa ya utiliza
+                  </strong>
+                  .
+                </p>
+
+                <div className="nodux-hero-enter nodux-delay-5 mt-9 flex flex-wrap items-center gap-3">
+                  <DiagnosticTrigger
+                    variant="primary"
+                    label="Conversar con Nodux"
+                    className="hover:-translate-y-0.5 active:translate-y-0"
+                  />
+                  <Link
+                    href="#portafolio"
+                    className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.12]"
+                  >
+                    <span>Explorar Soluciones</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </div>
 
-              <h1 className="nodux-hero-enter nodux-delay-2 font-headline text-[40px] sm:text-[52px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.045em] text-foreground">
-                Soluciones digitales para{' '}
-                <span className="block bg-gradient-to-r from-primary via-sky-500 to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-text-gradient">
-                  ordenar y escalar tu operación.
-                </span>
-              </h1>
-
-              <p className="nodux-hero-enter nodux-delay-4 mt-5 max-w-[530px] text-[15.5px] sm:text-[17px] leading-[1.68] text-muted-foreground">
-                Diseñamos herramientas digitales a medida para mejorar el seguimiento comercial,
-                ordenar tus datos y automatizar procesos diarios —{' '}
-                <strong className="font-semibold text-foreground">
-                  aprovechando los sistemas que tu empresa ya utiliza
-                </strong>
-                .
-              </p>
-
-              <div className="nodux-hero-enter nodux-delay-5 mt-8 flex flex-wrap items-center gap-3">
-                <DiagnosticTrigger
-                  variant="primary"
-                  label="Conversar con Nodux"
-                  className="hover:-translate-y-0.5 active:translate-y-0"
-                />
-                <Link
-                  href="#portafolio"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
-                >
-                  <span>Explorar Soluciones</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
+              {/* Los tres pilares, flotando sobre la escena */}
+              <div className="w-full">
+                <OperationMap />
               </div>
             </div>
 
-            {/* Interactive 3D Isometric Operating Map */}
-            <div className="w-full">
-              <OperationMap />
+            {/* Invitación a bajar */}
+            <div className="hidden items-center justify-center gap-4 pb-7 lg:flex">
+              <Link
+                href="#capacidades"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#c3d0e6] transition-colors hover:text-white"
+              >
+                <span>Desliza para conocer más</span>
+                <ArrowDown className="h-4 w-4 animate-bounce" />
+              </Link>
             </div>
           </div>
         </section>
