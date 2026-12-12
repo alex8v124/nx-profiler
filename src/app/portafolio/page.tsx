@@ -65,14 +65,14 @@ export default function PortfolioPage() {
       <main className="mx-auto w-full max-w-[1260px] flex-grow px-5 py-14 sm:px-8 md:py-20">
         <div className="mb-12 border-l-2 border-primary pl-5">
           <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-primary">
-            CATÁLOGO TÉCNICO · SOLUCIONES QUE IMPACTAN
+            SOLUCIONES QUE IMPACTAN
           </div>
           <h1 className="mt-2 font-headline text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-foreground">
-            Soluciones Verticales &amp; Portafolio
+            Soluciones por Industria &amp; Portafolio
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Separamos con claridad nuestras soluciones verticales activas y prototipos funcionales de
-            las plataformas demostrativas desarrolladas por el equipo.
+            Mostramos nuestras herramientas activas, prototipos funcionales y demos web con su
+            estado real y el problema concreto que resuelve cada una.
           </p>
         </div>
 

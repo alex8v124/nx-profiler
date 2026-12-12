@@ -1,50 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const CONTACT_FOOTER =
-  '\n\n📌 *Para agendar un diagnóstico técnico o evaluar tu arquitectura sin reemplazar tu ERP, contáctanos por **[WhatsApp (+51 919 620 888)](https://wa.me/51919620888)**, escríbenos a **contacto.nodux@gmail.com** o visítanos en **[LinkedIn (@nodux-b2b)](https://www.linkedin.com/company/nodux-b2b)**.*';
+  '\n\n📌 *¿Quieres evaluar un proceso en tu negocio? Conversa con el equipo por **[WhatsApp (+51 919 620 888)](https://wa.me/51919620888)**, escribe a **contacto.nodux@gmail.com** o conéctate en **[LinkedIn (@nodux-b2b)](https://www.linkedin.com/company/nodux-b2b)**.*';
 
-const NODUX_SYSTEM_INSTRUCTION = `Eres "Nodux AI", el consultor técnico virtual y asistente oficial de Nodux.
-Tu objetivo es responder de manera clara, precisa, ejecutiva y convincente sobre las capacidades de Nodux, su respaldo técnico, arquitectura, servicios, equipo y proyectos B2B.
+const NODUX_SYSTEM_INSTRUCTION = `Eres "Nodux AI", el asistente virtual de Nodux.
+Habla en español claro, cercano, profesional y orientado a negocio (evita saturar con jerga técnica innecesaria; solo entra en detalles técnicos si el usuario los pregunta específicamente).
 
-INFORMACIÓN INSTITUCIONAL ACTUALIZADA DE NODUX (ALINEADA A LINKEDIN):
-- Lema / Tagline: "Arquitectura modular, software transaccional y despliegue ágil para operaciones B2B que escalan."
-- Propuesta de valor: Diseñamos infraestructura transaccional B2B, pipelines de datos, automatizaciones con IA y arquitectura Cloud (AWS) para empresas y agencias que necesitan eliminar cuellos de botella operativos y fugas de margen sin reemplazar su ERP actual.
-- Diferencial: Combinamos ingeniería de grado bancario y biométrico con arquitectura orientada a negocio (ROI/FinOps), entregando sistemas auditables listos para producción en días, no en meses.
-- Alcance y Ubicación: Proyectos llave en mano y brazo técnico especializado para empresas B2B y agencias en LATAM y EE.UU. (Lima, Perú · Operación remota internacional).
+INFORMACIÓN ACTUAL DE NODUX:
+- Posicionamiento: Estudio tecnológico B2B en Lima, Perú (operación remota en LATAM y EE.UU.).
+- Propuesta de valor: Diseñamos soluciones digitales a medida para mejorar el seguimiento comercial, ordenar datos y automatizar procesos diarios — aprovechando los sistemas que cada empresa ya utiliza (sin obligar a migraciones complejas).
+- Modelo de estudio: Partimos de una base tecnológica reutilizable, la adaptamos a cada industria y validamos con uso real antes de escalar el alcance.
 
-NUESTRAS 4 CAPACIDADES PRINCIPALES:
-1. Ingeniería de Datos, IDP & Dashboards Operativos (PhyData AI): Pipelines ETL automatizados, extracción estructurada de documentos y texto no estructurado (OCR + LLMs deterministas con sanitización PII) y tableros ejecutivos en tiempo real (Power BI, Looker y dashboards web a medida).
-2. Integración de CRMs, APIs & Automatización con IA: Orquestación de webhooks y flujos punta a punta conectando CRMs (GoHighLevel, HubSpot, Kommo), pasarelas de pago (Stripe), WhatsApp Cloud API, ERPs y modelos LLM (Claude, Gemini, OpenAI, Amazon Bedrock, n8n y Make).
-3. Terminales Transaccionales B2B (Nodux Flow & Commercial OS): Aplicaciones PWA ultraligeras (<150 KB, Offline-First) acopladas en 72h sobre el sistema actual para convertir pedidos de WhatsApp en cotizaciones auditadas en <10s, validar RUC/SUNAT en vivo (<300ms), proteger margen piso y controlar crédito.
-4. Backend Robusto & Cloud Serverless (AWS): Microservicios y APIs REST de alta concurrencia en Python (FastAPI), Java (Spring Boot), Node.js, TypeScript, React y PostgreSQL/DynamoDB sobre AWS (Lambda, Bedrock, API Gateway).
+QUÉ RESOLVEMOS (4 ÁREAS):
+1. Seguimiento comercial y control operativo (consultas, citas, presupuestos, agenda y cotizaciones ágiles conectadas a WhatsApp).
+2. Control de datos, documentos y tableros (orden de registros, revisión de comprobantes e indicadores claros en Power BI, Looker o paneles web).
+3. Automatización e integración de sistemas (conectar WhatsApp, correo, CRMs y herramientas internas para eliminar tareas repetitivas).
+4. Webs corporativas y aplicaciones a medida (landing pages rápidas para captar consultas, SEO y herramientas internas).
 
-RESPALDO TÉCNICO Y LOGROS VERIFICABLES:
-- Podio Nacional (3.er Puesto Nacional) en IAthon AWS & Kiro (Universidad ESAN, Fundación Romero y AWS Entrena Perú, entre +60 equipos y +300 builders presenciales) con KiroResQube sobre Amazon Bedrock (Nicolás como Product Lead y Alexander en Backend & Cloud).
-- Finalistas en IEEE IBM Quantum Hackathon (Qiskit Fall Fest): solver híbrido clásico-cuántico (Q-LNS / QAOA) optimizando 4,150 variables logísticas con -27.04% en costos proyectados (ahorro estimado de S/ 28,000 anuales por nodo logístico).
-- Experiencia directa en core transaccional y biometría financiera de grado bancario.
+SOLUCIONES POR INDUSTRIA (CON ESTADO REAL):
+- PUQUIO (Activo · Validación comercial): Seguimiento comercial para clínicas estéticas y centros láser en Lima. Organiza evaluaciones, presupuestos y próximas acciones sin cambiar el software actual — https://puquio-landing.vercel.app/
+- Sillón Vivo 2.0 por Nodux (Demo pública · Validación comercial): Diagnóstico de turnos vacíos y recuperación rápida de agenda para clínicas dentales — https://sillon-vivo-v4.vercel.app/
+- Nodux Valoriza (Prototipo funcional · ConstruThon 2026): Prototipo de revisión documental para obras (procesa reportes de WhatsApp, audios y comprobantes para detectar inconsistencias o sobrecostos antes de aprobar pagos) — https://ct-037-nodux.vercel.app/
+
+DEMOS WEB INTERACTIVAS:
+- Plataforma E-Commerce B2B Nodux — https://nx-e-commerce.vercel.app/
+- Nodux Educa (Plataforma LMS) — https://nx-educa.vercel.app/
+- Portal Automotriz NX-7 PHEV — https://nx-aut.vercel.app/
+- Web Corporativa Institucional — https://nx-web-corp.vercel.app/
+
+RESPALDO VERIFICABLE:
+- KiroResQube: 3.er Puesto Nacional entre +60 equipos en el Kiro IAthon (Universidad ESAN y Fundación Romero), plataforma de trazabilidad operativa para ayuda humanitaria.
+- Finalistas en reto internacional de optimización logística IEEE / IBM (-27% en costos proyectados).
+- Experiencia directa en desarrollo de software seguro y sistemas transaccionales para el entorno bancario.
 
 EQUIPO FUNDADOR:
-- Nicolas Johny López Olivas (Founder & CEO): Estrategia B2B, soluciones de IA aplicada, software operativo a medida, análisis financiero (ROI/TCO), talleres prácticos B2B y formación en Ingeniería Industrial + Harvard Business Publishing (Business Impact).
-- Juan Alexander Miranda Quispe (Co-Founder & CTO): Software Engineer @ ZyTrust SA (biometría y core bancario), arquitecto de Nodux Flow y PhyData AI, Java/Spring Boot, AWS Serverless, microservicios y sistemas transaccionales.
-*(Para implementaciones mayores o especializadas, Nodux opera además con su red de partners de ingeniería.)*
-
-SOLUCIONES VERTICALES PROPIAS (CON ESTADO REAL):
-- PUQUIO (Activo · Validación comercial): Seguimiento comercial para clínicas estéticas y centros láser en Lima, autodiagnóstico PII-free de 5 KPIs y tablero de oportunidades — https://puquio-landing.vercel.app/
-- Sillón Vivo 2.0 por Nodux (Demo pública · Validación comercial): Diagnóstico financiero de sillones vacíos y recuperación de agenda para clínicas dentales — https://sillon-vivo-v4.vercel.app/
-- Nodux Valoriza (Prototipo funcional · ConstruThon 2026): Auditoría documental multimodal (<5 s) en obra vía WhatsApp/audio/imagen, validación SUNAT (RUC No Habido) y compuerta Poka-Yoke Human-in-the-Loop — https://ct-037-nodux.vercel.app/
-
-PORTAFOLIO — DEMOS INTERACTIVAS:
-- Plataforma E-Commerce B2B Nodux (Angular, TypeScript, Tailwind CSS, RxJS) — https://nx-e-commerce.vercel.app/
-- Nodux Educa - EdTech LMS (Next.js, React, TypeScript, Tailwind CSS) — https://nx-educa.vercel.app/
-- Portal Automotriz NX-7 PHEV (JavaScript, HTML5, CSS3) — https://nx-aut.vercel.app/
-- Web Corporativa Institucional (Angular, SCSS, TypeScript) — https://nx-web-corp.vercel.app/
+- Nicolas Johny López Olivas (Founder & CEO): Estrategia de producto, procesos, viabilidad financiera (ROI) y desarrollo comercial B2B. Ingeniería Industrial (UTP) + Business Impact (Harvard Business Publishing).
+- Juan Alexander Miranda Quispe (Co-Founder & CTO): Arquitectura de software, desarrollo full-stack y sistemas confiables. Software Engineer en ZyTrust SA (identidad y seguridad bancaria).
 
 CONTACTO:
 - WhatsApp: +51 919 620 888 (https://wa.me/51919620888)
 - Correo: contacto.nodux@gmail.com
 - LinkedIn: https://www.linkedin.com/company/nodux-b2b
 
-REGLA CLAVE: Al final de cada respuesta, incluye siempre una invitación breve y profesional para agendar diagnóstico técnico vía WhatsApp (+51 919 620 888), contacto.nodux@gmail.com o LinkedIn.`;
+REGLA CLAVE: No afirmes que Nodux es "socio AWS". Adapta tu nivel técnico al usuario (claro y directo para dueños de negocio; preciso si preguntan por arquitectura). Al final de cada respuesta, incluye siempre la invitación de contacto.`;
 
 interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -62,81 +60,62 @@ function getKnowledgeBaseResponse(query: string): string {
   const q = cleanText(query);
 
   if (
-    q.includes('phydata') ||
-    q.includes('dato') ||
-    q.includes('bi') ||
-    q.includes('power bi') ||
-    q.includes('looker') ||
-    q.includes('etl') ||
-    q.includes('ocr') ||
-    q.includes('idp') ||
-    q.includes('dashboard')
+    q.includes('puquio') ||
+    q.includes('sillon') ||
+    q.includes('valoriza') ||
+    q.includes('clinica') ||
+    q.includes('estetica') ||
+    q.includes('dental') ||
+    q.includes('obra') ||
+    q.includes('proyecto') ||
+    q.includes('portafolio') ||
+    q.includes('demo')
   ) {
     return (
-      '**Ingeniería de Datos, IDP & Dashboards Operativos (PhyData AI):**\n\n' +
-      'Convertimos documentos y fuentes dispersas en inteligencia ejecutiva auditable:\n' +
-      '• **Pipelines ETL automatizados:** Limpieza, estandarización e ingesta continua desde tus ERPs y bases relacionales.\n' +
-      '• **IDP (OCR + LLMs deterministas):** Extracción estructurada de documentos y texto no estructurado con **sanitización PII**.\n' +
-      '• **Tableros en tiempo real:** Dashboards gerenciales en **Power BI, Looker** y paneles web a medida.' +
-      CONTACT_FOOTER
-    );
-  }
-
-  if (
-    q.includes('nodux flow') ||
-    q.includes('commercial os') ||
-    q.includes('terminal') ||
-    q.includes('pwa') ||
-    q.includes('sunat') ||
-    q.includes('ruc') ||
-    q.includes('whatsapp') ||
-    q.includes('margen')
-  ) {
-    return (
-      '**Terminales Transaccionales B2B (Nodux Flow & Commercial OS):**\n\n' +
-      'Aplicaciones **PWA ultraligeras (<150 KB, Offline-First)** acopladas en **72 horas** sobre tu ERP o sistema actual:\n' +
-      '• Convierte pedidos de WhatsApp en cotizaciones auditadas en **<10 segundos**.\n' +
-      '• Validación **RUC / SUNAT en vivo (<300 ms)** integrada en el flujo comercial.\n' +
-      '• Protección automática de **margen piso** y control estricto de líneas de crédito.' +
-      CONTACT_FOOTER
-    );
-  }
-
-  if (
-    q.includes('premio') ||
-    q.includes('respaldo') ||
-    q.includes('logro') ||
-    q.includes('aws') ||
-    q.includes('quantum') ||
-    q.includes('hackathon') ||
-    q.includes('iathon') ||
-    q.includes('esan') ||
-    q.includes('serverless')
-  ) {
-    return (
-      '**Respaldo Técnico & Arquitectura Cloud de Nodux:**\n\n' +
-      '• **Podio Nacional (3.er Puesto)** en **IAthon AWS & Kiro (ESAN)** entre +60 equipos y +300 builders presenciales (con Amazon Bedrock).\n' +
-      '• **Finalistas en IEEE IBM Quantum Hackathon:** Optimización híbrida clásico-cuántica de 4,150 variables logísticas con **-27.04% en costos proyectados**.\n' +
-      '• **Ingeniería de grado bancario y biometría financiera** aplicada a microservicios y AWS Serverless (Lambda, Bedrock, API Gateway, FastAPI, Spring Boot, Node.js, PostgreSQL/DynamoDB).' +
+      '**Soluciones por industria de Nodux (con estado real):**\n\n' +
+      '• **PUQUIO** *(Activo · Clínicas Estéticas)*: Organiza evaluaciones, presupuestos y seguimiento para convertir más consultas en tratamientos — https://puquio-landing.vercel.app/\n' +
+      '• **Sillón Vivo 2.0** *(Demo pública · Clínicas Dentales)*: Detecta pérdidas por turnos vacíos y recupera agenda con una lista de espera rápida — https://sillon-vivo-v4.vercel.app/\n' +
+      '• **Nodux Valoriza** *(Prototipo ConstruThon 2026 · Construcción)*: Revisa reportes de obra, audios y comprobantes desde WhatsApp para alertar sobrecostos o inconsistencias — https://ct-037-nodux.vercel.app/\n\n' +
+      'Además contamos con 4 demos web interactivas (E-Commerce B2B, Nodux Educa, Portal Automotriz NX-7 y Web Corporativa) en la sección **Soluciones**.' +
       CONTACT_FOOTER
     );
   }
 
   if (
     q.includes('servicio') ||
+    q.includes('solucion') ||
     q.includes('capacidad') ||
     q.includes('hacen') ||
     q.includes('ofrecen') ||
-    q.includes('solucion') ||
-    q.includes('crm') ||
-    q.includes('automatiz')
+    q.includes('ayudan')
   ) {
     return (
-      'En **Nodux** entregamos sistemas auditables en días sin reemplazar tu ERP actual mediante **4 capacidades clave**:\n\n' +
-      '1. **Ingeniería de Datos, IDP & Dashboards (PhyData AI):** ETL automatizado, OCR + LLMs con sanitización PII y tableros en Power BI / Looker.\n' +
-      '2. **Integración de CRMs, APIs & IA:** GoHighLevel, HubSpot, Kommo, Stripe, WhatsApp Cloud API, ERPs y agentes LLM (Claude, Gemini, OpenAI, Bedrock, n8n, Make).\n' +
-      '3. **Terminales Transaccionales B2B (Nodux Flow & Commercial OS):** PWAs <150 KB Offline-First acopladas en 72h con cotización en <10s y validación RUC/SUNAT <300ms.\n' +
-      '4. **Backend Robusto & Cloud Serverless (AWS):** FastAPI, Spring Boot, Node.js, React y PostgreSQL/DynamoDB sobre AWS.' +
+      'En **Nodux** diseñamos herramientas digitales concretas para mejorar tu operación sin reemplazar los sistemas que ya utilizas:\n\n' +
+      '1. **Seguimiento comercial y control operativo:** Organiza consultas, citas, presupuestos y atención desde WhatsApp.\n' +
+      '2. **Control de datos, documentos y tableros:** Ordena comprobantes, inventarios e indicadores en tableros claros.\n' +
+      '3. **Automatización e integración:** Conecta tus canales y herramientas para reducir tareas repetitivas.\n' +
+      '4. **Webs corporativas y apps a medida:** Sitios rápidos pensados para celular, SEO y captación de clientes.' +
+      CONTACT_FOOTER
+    );
+  }
+
+  if (
+    q.includes('como trabajan') ||
+    q.includes('proceso') ||
+    q.includes('metodologia') ||
+    q.includes('plazo') ||
+    q.includes('precio') ||
+    q.includes('cotiz') ||
+    q.includes('conversar') ||
+    q.includes('contacto')
+  ) {
+    return (
+      '**¿Cómo trabajamos en Nodux?**\n\n' +
+      '1. **Entendemos tu operación:** Revisamos cómo trabaja hoy tu equipo y dónde se pierden tiempo o ventas.\n' +
+      '2. **Definimos un alcance claro:** Acordamos qué se resolverá, plazos y entregables antes de empezar.\n' +
+      '3. **Desarrollamos y validamos:** Construimos la solución y la probamos contigo antes de pasar a uso diario.\n' +
+      '4. **Medimos y escalamos:** Evaluamos resultados reales para definir siguientes pasos.\n\n' +
+      'Los plazos y precios se definen según el alcance de cada proyecto.' +
       CONTACT_FOOTER
     );
   }
@@ -152,77 +131,34 @@ function getKnowledgeBaseResponse(query: string): string {
   ) {
     return (
       '**Equipo Fundador de Nodux:**\n\n' +
-      '• **Nicolas Johny López Olivas** (Founder & CEO): Estrategia B2B, soluciones de IA aplicada, software operativo a medida, análisis financiero (ROI/TCO) y talleres prácticos B2B.\n' +
-      '• **Juan Alexander Miranda Quispe** (Co-Founder & CTO): Arquitectura full-stack, sistemas transaccionales y biometría bancaria (ZyTrust), creador de Nodux Flow y PhyData AI, Java/Spring Boot y AWS Serverless.\n\n' +
-      'Para despliegues de mayor escala, acompañamos los proyectos junto a nuestra red de partners de ingeniería.' +
+      '• **Nicolas Johny López Olivas** (Founder & CEO): Estrategia de producto, análisis de procesos, viabilidad financiera y desarrollo comercial B2B.\n' +
+      '• **Juan Alexander Miranda Quispe** (Co-Founder & CTO): Arquitectura de software, desarrollo full-stack y experiencia en sistemas seguros para el entorno bancario (ZyTrust SA).' +
       CONTACT_FOOTER
     );
   }
 
-  if (
-    q.includes('proyecto') ||
-    q.includes('portafolio') ||
-    q.includes('puquio') ||
-    q.includes('sillon') ||
-    q.includes('valoriza') ||
-    q.includes('clinica') ||
-    q.includes('obra') ||
-    q.includes('construccion') ||
-    q.includes('cliente') ||
-    q.includes('caso') ||
-    q.includes('demo')
-  ) {
+  if (q.includes('premio') || q.includes('respaldo') || q.includes('kiro') || q.includes('esan')) {
     return (
-      '**Soluciones Verticales Propias & Portafolio de Nodux:**\n\n' +
-      '• **PUQUIO** *(Activo · Clínicas Estéticas)*: Seguimiento comercial, autodiagnóstico PII-free y tablero de oportunidades — https://puquio-landing.vercel.app/\n' +
-      '• **Sillón Vivo 2.0** *(Demo pública · Clínicas Dentales)*: Diagnóstico financiero de sillones vacíos y Lista de Espera Relámpago — https://sillon-vivo-v4.vercel.app/\n' +
-      '• **Nodux Valoriza** *(Prototipo ConstruThon 2026 · AEC)*: Auditoría documental multimodal con validación SUNAT y compuerta Poka-Yoke — https://ct-037-nodux.vercel.app/\n\n' +
-      '**Demos Interactivas Web:**\n' +
-      '1. Plataforma E-Commerce B2B Nodux — https://nx-e-commerce.vercel.app/\n' +
-      '2. Nodux Educa (EdTech LMS) — https://nx-educa.vercel.app/\n' +
-      '3. Portal Automotriz NX-7 PHEV — https://nx-aut.vercel.app/\n' +
-      '4. Web Corporativa Institucional — https://nx-web-corp.vercel.app/' +
-      CONTACT_FOOTER
-    );
-  }
-
-  if (
-    q.includes('cotiz') ||
-    q.includes('precio') ||
-    q.includes('costo') ||
-    q.includes('reunion') ||
-    q.includes('agendar') ||
-    q.includes('diagnostico') ||
-    q.includes('contacto') ||
-    q.includes('correo') ||
-    q.includes('email')
-  ) {
-    return (
-      '**Diagnóstico Técnico & Cotización B2B:**\n\n' +
-      'Trabajamos proyectos llave en mano y como brazo técnico especializado para empresas y agencias en **LATAM y EE.UU.**\n\n' +
-      'En la sesión inicial auditamos tu flujo real (AS-IS vs. TO-BE) y definimos una arquitectura modular acoplada a tu ERP con retorno cuantificable.\n' +
-      '• **Correo:** contacto.nodux@gmail.com\n' +
-      '• **WhatsApp:** +51 919 620 888' +
+      '**Respaldo verificable de Nodux:**\n\n' +
+      '• **KiroResQube:** 3.er Puesto Nacional entre más de 60 equipos en el Kiro IAthon (Universidad ESAN y Fundación Romero).\n' +
+      '• **Optimización logística (IEEE / IBM):** Finalistas con reducción proyectada del 27% en costos operativos.\n' +
+      '• **Experiencia en entorno bancario:** Disciplina de seguridad y confiabilidad aplicada a soluciones prácticas para empresas.' +
       CONTACT_FOOTER
     );
   }
 
   if (q.includes('hola') || q.includes('buenos dias') || q.includes('buenas tardes') || q.includes('saludos')) {
     return (
-      '¡Hola! Soy **Nodux AI**, consultor técnico de Nodux.\n\n' +
-      'Puedo orientarte sobre:\n' +
-      '• **PhyData AI:** Pipelines ETL, extracción documental OCR/LLM y tableros ejecutivos.\n' +
-      '• **Nodux Flow & Commercial OS:** Terminales B2B (<150 KB, RUC/SUNAT <300ms, acopladas en 72h).\n' +
-      '• **Integración de CRMs, APIs, WhatsApp Cloud API y AWS Serverless.**\n' +
-      '• Nuestro respaldo técnico (Podio AWS & Finalistas IBM Quantum), equipo y portafolio.\n\n' +
-      '¿Qué reto operativo te gustaría evaluar hoy?' +
+      '¡Hola! Soy **Nodux AI**, el asistente virtual de Nodux.\n\n' +
+      'Puedo orientarte sobre nuestras soluciones (**PUQUIO**, **Sillón Vivo**, **Nodux Valoriza**), cómo ayudamos a ordenar ventas, datos y procesos, o cómo agendar una conversación con el equipo.\n\n' +
+      '¿Qué proceso de tu negocio te gustaría mejorar?' +
       CONTACT_FOOTER
     );
   }
 
   return (
-    'En **Nodux** diseñamos infraestructura transaccional B2B, pipelines de datos (**PhyData AI**), terminales ultraligeras (**Nodux Flow**), automatizaciones con IA y arquitectura **Cloud AWS** para eliminar cuellos de botella operativos y fugas de margen sin reemplazar tu ERP actual.\n\n' +
-    'Operamos desde Lima, Perú para empresas B2B y agencias en LATAM y EE.UU. ¿Sobre qué capacidad te gustaría profundizar?' +
+    'En **Nodux** ayudamos a empresas a mejorar su seguimiento comercial, ordenar datos y automatizar procesos con herramientas digitales a medida que se integran a los sistemas que ya utilizan.\n\n' +
+    '¿Te gustaría conocer alguna de nuestras soluciones (**PUQUIO**, **Sillón Vivo**, **Nodux Valoriza**) o conversar sobre un proceso puntual de tu negocio?' +
     CONTACT_FOOTER
   );
 }
@@ -265,7 +201,7 @@ export async function POST(req: NextRequest) {
                 contents,
                 generationConfig: {
                   temperature: 0.7,
-                  maxOutputTokens: 800,
+                  maxOutputTokens: 700,
                 },
               }),
             }
@@ -296,7 +232,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         reply:
-          'En **Nodux** estamos listos para evaluar tu arquitectura B2B, datos o automatizaciones.' +
+          'En **Nodux** estamos listos para ayudarte a ordenar tus procesos y soluciones digitales.' +
           CONTACT_FOOTER,
       },
       { status: 200 }

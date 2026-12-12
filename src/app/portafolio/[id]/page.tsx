@@ -119,7 +119,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               <div className="rounded-xl border border-primary/20 bg-primary/[0.04] dark:bg-primary/[0.08] p-5">
                 <h2 className="flex items-center gap-2 font-headline text-base font-bold text-foreground">
                   <Cpu className="h-5 w-5 text-primary" />
-                  <span>Aspectos Técnicos y de Arquitectura</span>
+                  <span>Qué incluye esta solución</span>
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-foreground/90">
                   {project.architectureHighlights.map((item) => (
@@ -134,7 +134,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
 
             <div>
               <h2 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                Stack &amp; Componentes
+                Capacidades clave
               </h2>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (

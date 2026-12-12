@@ -56,7 +56,7 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <div className="hidden sm:block">
-            <DiagnosticTrigger variant="nav" label="Agendar Diagnóstico" />
+            <DiagnosticTrigger variant="nav" label="Conversar" />
           </div>
 
           {/* Mobile Drawer */}
@@ -95,7 +95,7 @@ export default function SiteHeader() {
                 </nav>
 
                 <div className="mt-6 border-t border-border pt-5 space-y-4">
-                  <DiagnosticTrigger variant="primary" label="Agendar Diagnóstico" className="w-full" />
+                  <DiagnosticTrigger variant="primary" label="Conversar con Nodux" className="w-full" />
                   <div>
                     <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                       Apariencia

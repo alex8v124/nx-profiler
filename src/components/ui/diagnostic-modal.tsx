@@ -156,7 +156,7 @@ export function DiagnosticTrigger({
 
         <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
           <span className="h-1.5 w-1.5 rounded-[1px] bg-primary" />
-          DIAGNÓSTICO TÉCNICO B2B
+          CONVERSAR CON NODUX
         </div>
 
         <h2
@@ -166,8 +166,8 @@ export function DiagnosticTrigger({
           Cuéntanos qué proceso quieres mejorar
         </h2>
         <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted-foreground">
-          Evaluamos tu operativa AS-IS vs. TO-BE sin reemplazar tu ERP. Completa el contexto rápido
-          (opcional) o escríbenos directo.
+          Revisamos tu necesidad y te orientamos sobre la mejor solución, sin reemplazar las
+          herramientas que tu equipo ya utiliza.
         </p>
 
         {/* Compact Optional Pre-Qualification Brief (No backend PII storage) */}
@@ -207,8 +207,8 @@ export function DiagnosticTrigger({
           <p className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground">
             <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-primary" />
             <span>
-              Este formulario no almacena datos en servidor. No incluyas historias clínicas ni PII
-              sensible.
+              Este formulario no almacena datos en servidor. No incluyas historias clínicas ni datos
+              confidenciales.
             </span>
           </p>
         </div>

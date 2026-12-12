@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Terminal, Database, Cloud } from 'lucide-react';
+import { TrendingUp, FileCheck2, Workflow } from 'lucide-react';
 
 interface MapLayer {
   tab: string;
   code: string;
-  icon: 'terminal' | 'database' | 'cloud';
+  icon: 'sales' | 'docs' | 'sync';
   name: string;
   value: string;
   detail: string;
@@ -17,35 +17,35 @@ interface MapLayer {
 
 const mapLayers: MapLayer[] = [
   {
-    tab: 'Nodux Flow',
-    code: 'CAPA 01 / TERMINALES B2B',
-    icon: 'terminal',
-    name: 'Cotización auditada desde WhatsApp',
-    value: '<10 s',
-    detail: 'PWA <150 KB · Offline-First · RUC/SUNAT <300 ms',
-    badge: 'MARGEN PROTEGIDO',
+    tab: 'Seguimiento',
+    code: 'PILAR 01 / COMERCIAL Y AGENDA',
+    icon: 'sales',
+    name: 'Consultas, citas y presupuestos',
+    value: '100% visible',
+    detail: 'Cada oportunidad con responsable y siguiente paso claro',
+    badge: 'MENOS FUGAS',
     line: '0,32 14,27 27,29 40,19 54,21 68,11 84,14 100,4',
     color: '#7dd3fc',
   },
   {
-    tab: 'PhyData AI',
-    code: 'CAPA 02 / DATOS & IDP',
-    icon: 'database',
-    name: 'Pipelines ETL & extracción documental',
-    value: 'OCR + LLM',
-    detail: 'Sanitización PII · Power BI, Looker y dashboards en vivo',
-    badge: 'DATOS AUDITABLES',
+    tab: 'Control',
+    code: 'PILAR 02 / DATOS Y DOCUMENTOS',
+    icon: 'docs',
+    name: 'Comprobantes, stock e indicadores',
+    value: 'Datos claros',
+    detail: 'Información ordenada y validada para decidir con números',
+    badge: 'TRAZABILIDAD',
     line: '0,33 14,34 27,22 40,24 54,14 68,16 84,8 100,5',
     color: '#a5b4fc',
   },
   {
-    tab: 'Cloud AWS',
-    code: 'CAPA 03 / SERVERLESS & APIs',
-    icon: 'cloud',
-    name: 'Acoplamiento modular sobre tu ERP',
-    value: '72 h',
-    detail: 'AWS Lambda, Bedrock, API Gateway, CRMs & Stripe',
-    badge: 'SIN MIGRAR ERP',
+    tab: 'Integración',
+    code: 'PILAR 03 / AUTOMATIZACIÓN',
+    icon: 'sync',
+    name: 'Conectado a lo que tu equipo ya usa',
+    value: 'Sin migrar',
+    detail: 'WhatsApp, correo, Excel y tus sistemas trabajando juntos',
+    badge: 'FLUJO CONTINUO',
     line: '0,32 18,32 18,24 37,24 37,16 66,16 66,9 84,9 84,4 100,4',
     color: '#6ee7b7',
   },
@@ -88,9 +88,9 @@ const internalNodes: [number, number][] = [
 ];
 
 function LayerIcon({ type }: { type: MapLayer['icon'] }) {
-  if (type === 'terminal') return <Terminal className="h-3.5 w-3.5" />;
-  if (type === 'database') return <Database className="h-3.5 w-3.5" />;
-  return <Cloud className="h-3.5 w-3.5" />;
+  if (type === 'sales') return <TrendingUp className="h-3.5 w-3.5" />;
+  if (type === 'docs') return <FileCheck2 className="h-3.5 w-3.5" />;
+  return <Workflow className="h-3.5 w-3.5" />;
 }
 
 export default function OperationMap() {
@@ -117,28 +117,27 @@ export default function OperationMap() {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      aria-label="Mapa operativo interactivo de arquitectura Nodux"
+      aria-label="Mapa operativo interactivo de soluciones Nodux"
     >
-      {/* Top Blueprint Telemetry Header */}
+      {/* Top Telemetry Header */}
       <div className="flex min-h-[44px] items-center justify-between border-b border-[#a4c5ff]/25 bg-[#0e265a]/80 px-4 font-mono text-[10px] font-semibold tracking-[0.13em] text-[#dfebff]">
         <span className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-300 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-300" />
           </span>
-          NODUX // ARQUITECTURA B2B
+          NODUX // MAPA OPERATIVO
         </span>
         <span className="flex items-center gap-2 text-[#a8c5fb]">
           <span className="hidden sm:inline rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-[#cfe2ff]">
             {paused ? 'INSPECCIÓN' : 'EN VIVO'}
           </span>
-          <span>FIG. 01 · FINOPS</span>
+          <span>0{active + 1} / 03</span>
         </span>
       </div>
 
       {/* Isometric Blueprint Stage */}
       <div className="nodux-operation-stage relative overflow-hidden">
-        {/* Subtle Horizontal Blueprint Scan Sweep */}
         <div
           className="nodux-grid-scanline pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-sky-300/[0.08] to-transparent"
           aria-hidden="true"
@@ -162,7 +161,6 @@ export default function OperationMap() {
             </radialGradient>
           </defs>
 
-          {/* Dynamic Layer Floor Glow */}
           <ellipse cx="300" cy="186" rx="190" ry="66" fill="url(#nodux-floor-glow)" className="transition-all duration-500" />
 
           {/* Isometric Floor Grid */}
@@ -294,7 +292,7 @@ export default function OperationMap() {
           {/* Blueprint Coordinate Markers */}
           <g fill="#bad0ff" className="font-mono text-[10px] font-semibold tracking-[0.13em]">
             <text x="24" y="34">
-              + ERP / API
+              + OPERACIÓN REAL
             </text>
             <text x="515" y="309">
               0{active + 1} / 03
@@ -314,7 +312,7 @@ export default function OperationMap() {
 
       {/* Interactive Layer Console */}
       <div className="border-t border-[#a4c5ff]/25 bg-[#0c1f48] px-4 py-3.5">
-        <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Capas de arquitectura Nodux">
+        <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Pilares operativos de Nodux">
           {mapLayers.map((item, i) => {
             const isSelected = active === i;
             return (
@@ -351,7 +349,7 @@ export default function OperationMap() {
           <div key={active} className="nodux-reading-enter min-w-0">
             <span className="block text-[11px] font-semibold text-[#cdddf9]">{layer.name}</span>
             <div className="mt-0.5 flex flex-wrap items-baseline gap-2">
-              <strong className="font-headline text-[28px] font-bold leading-none tracking-tight text-white">
+              <strong className="font-headline text-[26px] font-bold leading-none tracking-tight text-white">
                 {layer.value}
               </strong>
               <span className="text-[11px] text-[#bad0f2]">{layer.detail}</span>

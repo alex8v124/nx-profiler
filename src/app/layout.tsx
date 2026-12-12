@@ -11,23 +11,22 @@ const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space
 export const metadata: Metadata = {
   metadataBase: new URL(companyContact.siteUrl),
   title: {
-    default: 'Nodux | Arquitectura Modular, Software Transaccional & Datos B2B',
+    default: 'Nodux | Soluciones digitales para operaciones empresariales',
     template: '%s | Nodux',
   },
   description:
-    'Estudio tecnológico B2B en Lima, Perú (operación LATAM y EE.UU.). Infraestructura transaccional, pipelines ETL/IDP (PhyData AI), terminales PWA (Nodux Flow), automatización con IA y Cloud Serverless AWS sin reemplazar tu ERP.',
+    'Estudio tecnológico B2B en Lima, Perú. Diseñamos soluciones digitales a medida para mejorar el seguimiento comercial, ordenar datos y automatizar procesos empresariales sin reemplazar tus sistemas actuales.',
   keywords: [
     'Nodux',
-    'estudio tecnológico B2B Lima Perú',
-    'software transaccional B2B',
-    'ingeniería de datos ETL Power BI',
-    'procesamiento inteligente de documentos IDP OCR LLM',
-    'automatización con IA WhatsApp Cloud API',
-    'arquitectura serverless AWS Lambda Bedrock',
-    'PUQUIO seguimiento comercial clínicas estéticas',
+    'soluciones digitales para empresas Perú',
+    'estudio tecnológico B2B Lima',
+    'seguimiento comercial para clínicas',
+    'PUQUIO clínicas estéticas Lima',
     'Sillón Vivo clínicas dentales',
-    'Nodux Valoriza auditoría de obra SUNAT',
-    'consultoría TI FinOps Perú LATAM',
+    'Nodux Valoriza control documental obra',
+    'automatización de procesos empresariales',
+    'tableros de control y análisis de datos',
+    'desarrollo web corporativo B2B Perú',
   ],
   authors: [
     { name: 'Nicolas Johny López Olivas' },
@@ -43,23 +42,23 @@ export const metadata: Metadata = {
     locale: 'es_PE',
     url: companyContact.siteUrl,
     siteName: 'Nodux',
-    title: 'Nodux | Arquitectura Modular, Software Transaccional & Datos B2B',
+    title: 'Nodux | Soluciones digitales para operaciones empresariales',
     description:
-      'Soluciones verticales B2B (PUQUIO, Sillón Vivo, Nodux Valoriza), pipelines ETL/IDP, automatización con IA y arquitectura Cloud AWS acoplados sobre tu ERP actual.',
+      'Herramientas digitales a medida para seguimiento comercial, control de datos y automatización de procesos en empresas de Perú y LATAM. Conoce PUQUIO, Sillón Vivo y Nodux Valoriza.',
     images: [
       {
         url: '/images/portfolio/puquio.png',
         width: 1440,
         height: 900,
-        alt: 'Nodux — Estudio Tecnológico B2B y Soluciones Operativas',
+        alt: 'Nodux — Soluciones digitales para operaciones empresariales',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nodux | Arquitectura Modular & Software Transaccional B2B',
+    title: 'Nodux | Soluciones digitales para operaciones empresariales',
     description:
-      'Infraestructura transaccional B2B, PhyData AI, Nodux Flow, soluciones verticales y Cloud AWS en días sin reemplazar tu ERP.',
+      'Estudio tecnológico B2B en Lima, Perú. Soluciones digitales por industria, automatización de procesos, datos y webs de captación.',
     images: ['/images/portfolio/puquio.png'],
   },
   robots: {
@@ -88,7 +87,7 @@ const jsonLd = {
       url: companyContact.siteUrl,
       logo: `${companyContact.siteUrl}/images/logo.jpg`,
       description:
-        'Estudio tecnológico B2B en Lima, Perú especializado en arquitectura modular, software transaccional, ingeniería de datos (ETL/IDP), automatizaciones con IA y Cloud Serverless AWS.',
+        'Estudio tecnológico B2B en Lima, Perú que desarrolla soluciones digitales especializadas para mejorar procesos comerciales, control de datos y operación diaria de empresas.',
       foundingDate: '2026',
       email: companyContact.email,
       telephone: companyContact.phoneDisplay,
@@ -116,15 +115,15 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${companyContact.siteUrl}/#service`,
-      name: 'Nodux — Servicios y Consultoría de TI B2B',
+      name: 'Nodux — Soluciones Digitales y Consultoría Tecnológica B2B',
       url: companyContact.siteUrl,
       provider: { '@id': `${companyContact.siteUrl}/#organization` },
       areaServed: ['PE', 'LATAM', 'US'],
       serviceType: [
-        'Ingeniería de Datos y Business Intelligence (ETL/IDP)',
-        'Integración de CRMs, APIs y Automatización con IA',
-        'Terminales Transaccionales B2B y Aplicaciones PWA',
-        'Arquitectura Cloud Serverless AWS y Microservicios',
+        'Seguimiento Comercial y Control Operativo',
+        'Control de Datos, Documentos y Tableros de Gestión',
+        'Automatización e Integración de Procesos Empresariales',
+        'Desarrollo Web Corporativo y Aplicaciones a Medida',
       ],
     },
     {

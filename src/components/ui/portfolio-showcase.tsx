@@ -64,15 +64,15 @@ export default function PortfolioShowcase({ items }: { items: Project[] }) {
       : 'grid-cols-1 md:grid-cols-2';
 
   const tabs: { id: FilterTab; label: string; count: number }[] = [
-    { id: 'soluciones', label: 'Soluciones Verticales', count: solutions.length },
-    { id: 'demos', label: 'Demos & Portafolio Web', count: demos.length },
-    { id: 'todos', label: 'Todo el catálogo', count: items.length },
+    { id: 'soluciones', label: 'Soluciones por Industria', count: solutions.length },
+    { id: 'demos', label: 'Demos Web', count: demos.length },
+    { id: 'todos', label: 'Ver todo', count: items.length },
   ];
 
   return (
     <div>
       {/* Clean Filter Switcher */}
-      <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div
           className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#2a4572] bg-[#0e1c36]/90 p-1.5"
           role="tablist"
@@ -106,24 +106,24 @@ export default function PortfolioShowcase({ items }: { items: Project[] }) {
           })}
         </div>
 
-        <p className="inline-flex items-center gap-1.5 text-[11.5px] text-[#9fb7dc]">
+        <p className="inline-flex items-center gap-1.5 text-xs text-[#a9c1e6]">
           <Info className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-          <span>Cada tarjeta muestra su estado operativo real (activo, prototipo o demo).</span>
+          <span>Cada proyecto muestra su estado real y el problema concreto que resuelve.</span>
         </p>
       </div>
 
-      {/* Cards Grid */}
-      <div className={`grid gap-6 ${gridClass}`}>
+      {/* Breathable Project Cards Grid */}
+      <div className={`grid gap-7 ${gridClass}`}>
         {visible.map((project) => (
           <article
             key={project.id}
             className="group flex flex-col overflow-hidden rounded-xl border border-[#2b4570] bg-[#12223f] transition-all duration-300 hover:-translate-y-1 hover:border-[#5b8ae0] hover:shadow-[0_24px_48px_-24px_rgba(3,10,28,0.85)]"
           >
-            {/* Browser Frame Preview with Real Screenshot */}
+            {/* Clean Browser Preview Frame */}
             <Link
               href={`/portafolio/${project.id}`}
-              className="block border-b border-[#263f67] bg-[#0d1a31] p-4 sm:p-5"
-              title={`Ver ficha técnica de ${project.title}`}
+              className="block border-b border-[#263f67] bg-[#0d1a31] p-5"
+              title={`Ver detalles de ${project.title}`}
             >
               <div className="overflow-hidden rounded-lg border border-[#3c5988]/70 bg-[#0b1528] shadow-[0_18px_36px_-14px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:scale-[1.015]">
                 <div className="flex h-6 items-center gap-1.5 border-b border-[#294168] bg-[#132544] px-3">
@@ -147,79 +147,61 @@ export default function PortfolioShowcase({ items }: { items: Project[] }) {
                         : '(max-width: 768px) 100vw, 50vw'
                     }
                   />
-                  <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#081226]/75 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-[#0b1932]/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                      Ver ficha técnica <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </div>
                 </div>
               </div>
             </Link>
 
-            {/* Card Body */}
-            <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* Breathable, Problem-First Card Body */}
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <div>
                 <StatusBadge label={project.statusLabel} tone={project.statusTone} />
               </div>
 
-              <div className="mt-3 flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#9cc2ff]">
-                <span>{project.sector}</span>
+              <div className="mt-3.5 text-xs font-semibold tracking-wide text-[#9cc2ff]">
+                {project.sector}
               </div>
 
               <Link href={`/portafolio/${project.id}`}>
-                <h3 className="mt-1.5 font-headline text-xl font-bold leading-snug tracking-[-0.03em] text-white transition-colors group-hover:text-[#8ab8ff]">
+                <h3 className="mt-1.5 font-headline text-xl sm:text-2xl font-bold leading-snug tracking-[-0.03em] text-white transition-colors group-hover:text-[#8ab8ff]">
                   {project.title}
                 </h3>
               </Link>
 
-              <p className="mt-2 text-[13.5px] leading-relaxed text-[#c1cfe5]">
+              <p className="mt-3 text-sm leading-relaxed text-[#ccd8ec]">
                 {project.description}
               </p>
 
-              <div className="mt-3.5 rounded-lg border border-[#243d66] bg-[#0e1c36]/80 px-3 py-2.5 text-xs leading-relaxed text-[#b7c9e6]">
-                <span className="font-semibold text-[#9cc2ff]">Impacto operativo: </span>
+              <div className="mt-5 mb-6 rounded-lg border border-[#243d66] bg-[#0e1c36]/85 px-4 py-3 text-[13px] leading-relaxed text-[#c6d6ee]">
+                <span className="font-semibold text-[#9cc2ff]">Problema que resuelve: </span>
                 {project.problemSolved}
               </div>
 
-              <div className="mt-auto pt-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-[#2b4570] bg-[#0d1b33] px-2 py-0.5 text-[10.5px] font-medium text-[#c1cfe5]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#243d66] pt-4">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary/90"
-                    >
-                      <span>
-                        {project.statusTone === 'prototype'
-                          ? 'Probar prototipo'
-                          : project.category === 'solucion'
-                            ? 'Explorar en vivo'
-                            : 'Demo en vivo'}
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-
-                  <Link
-                    href={`/portafolio/${project.id}`}
-                    className="inline-flex h-9 items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#9cc2ff] transition-colors hover:text-white hover:underline underline-offset-4"
+              <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-[#243d66] pt-5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary/90"
                   >
-                    <span>Ficha técnica</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                    <span>
+                      {project.statusTone === 'prototype'
+                        ? 'Ver prototipo'
+                        : project.category === 'solucion'
+                          ? 'Ver demostración'
+                          : 'Ver demo'}
+                    </span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
+                <Link
+                  href={`/portafolio/${project.id}`}
+                  className="inline-flex h-10 items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold text-[#a5c7ff] transition-colors hover:text-white hover:underline underline-offset-4"
+                >
+                  <span>Más detalles</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
           </article>
